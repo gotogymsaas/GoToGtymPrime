@@ -6,7 +6,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.sessions.backends.db import SessionStore
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from gotogym_oidc.models import ExternalIdentityLink
 
 from .consentimiento import aplicar
@@ -36,14 +36,19 @@ class CommercialPrivacyFlowTests(TestCase):
         self.client.force_login(self.a)
         ExternalIdentityLink.objects.create(user=self.a, issuer=ISSUER, subject="oid-a")
 
+    def tearDown(self):
+        # LocaleMiddleware deja activo el idioma de la ultima peticion en el hilo.
+        translation.activate("es")
+
     def test_receipt_private_and_no_pii_or_raw_measurements(self):
         aplicar(self.a, "profile.basic", True)
         aplicar(self.b, "sports.preferences", True)
         TailoringMeasurement.objects.create(
             user=self.a, chest_cm=Decimal("91.5"), captured_at=timezone.now())
         url = reverse("vendedor:privacy_receipt")
-        result = self.client.get(url)
+        result = self.client.get(url, {"formato": "json"})
         self.assertEqual(result.status_code, 200)
+        self.assertIn("attachment", result["Content-Disposition"])
         payload = result.json()
         self.assertTrue(payload["current"]["scopes"]["profile.basic"])
         self.assertFalse(payload["current"]["scopes"]["sports.preferences"])
@@ -53,6 +58,36 @@ class CommercialPrivacyFlowTests(TestCase):
         self.assertIn("no-store", result["Cache-Control"])
         for forbidden in ("ana@example.invalid", "oid-a", "91.5", "beto@example.invalid"):
             self.assertNotIn(forbidden, result.content.decode())
+
+    def test_receipt_page_is_readable_private_and_only_own_data(self):
+        aplicar(self.a, "profile.basic", True)
+        aplicar(self.a, "sports.preferences", True)
+        aplicar(self.a, "sports.preferences", False)
+        aplicar(self.b, "experiences.summary", True)
+        TailoringMeasurement.objects.create(
+            user=self.a, chest_cm=Decimal("91.5"), captured_at=timezone.now())
+
+        result = self.client.get(reverse("vendedor:privacy_receipt"))
+
+        self.assertEqual(result.status_code, 200)
+        self.assertIn("text/html", result["Content-Type"])
+        self.assertIn("no-store", result["Cache-Control"])
+        self.assertContains(result, "Registro de mis permisos")
+        self.assertContains(result, "Perfil deportivo básico")
+        self.assertContains(result, "?formato=json")
+        self.assertContains(result, 'content="noindex, nofollow"')
+        self.assertEqual(result.context["total_decisiones"], 3)
+        self.assertEqual(
+            [p["nombre"] for p in result.context["permisos"] if p["activo"]], ["Perfil deportivo básico"])
+        self.assertTrue(result.context["hay_medidas"])
+        # Nombres para el cliente, nunca las claves internas ni valores ajenos.
+        for forbidden in ("profile.basic", "sports.preferences", "oid-a", "91.5", "beto@example.invalid"):
+            self.assertNotContains(result, forbidden)
+
+    def test_receipt_page_in_english(self):
+        result = self.client.get("/en/vendedor/personalizacion/recibo/")
+        self.assertContains(result, "My permission record")
+        self.assertContains(result, "You have not changed any permission yet.")
 
     def test_anonymous_cannot_read_receipt_or_revoke(self):
         self.client.logout()

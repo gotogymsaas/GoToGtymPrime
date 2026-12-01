@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import JsonResponse
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -24,21 +24,17 @@ from .models import (
     CommercePersonalizationConsent,
     TailoringMeasurement,
 )
+from .personalizacion import CONCLUSIONS_SCOPE, SCOPES_VISIBLES
 
 MAX_EVENTS = 100
 
 
-@never_cache
-@login_required
-@require_GET
-def recibo(request):
-    """Recibo privado de permisos propios: no equivale a aprobar otra finalidad."""
-    now = timezone.now()
-    row = CommercePersonalizationConsent.objects.filter(user=request.user).first()
-    audit = CommerceConsentAuditEvent.objects.filter(user=request.user)
+def _datos_del_recibo(user, now):
+    row = CommercePersonalizationConsent.objects.filter(user=user).first()
+    audit = CommerceConsentAuditEvent.objects.filter(user=user)
     latest = list(audit.order_by("-pk").values(
         "scope", "allowed", "consent_version", "notice_version", "created_at")[:MAX_EVENTS])
-    response = JsonResponse({
+    return {
         "schema_version": 1,
         "product": "gotogym_shop",
         "purpose": "commerce_personalization",
@@ -47,11 +43,53 @@ def recibo(request):
         "decision_count": audit.count(),
         "recent_limit": MAX_EVENTS,
         "data_categories": {
-            "measurements_recorded": TailoringMeasurement.objects.filter(user=request.user).exists(),
-            "commercial_memory_recorded": CommerceMemoryItem.objects.filter(user=request.user).exists(),
+            "measurements_recorded": TailoringMeasurement.objects.filter(user=user).exists(),
+            "commercial_memory_recorded": CommerceMemoryItem.objects.filter(user=user).exists(),
         },
         "legal_equivalence_to_other_products": False,
-    })
+    }
+
+
+def _contexto_de_la_pagina(datos):
+    """Los mismos datos del archivo, con los nombres que el cliente ve en Mi
+    cuenta en lugar de las claves internas."""
+    nombres = {scope: etiqueta for scope, etiqueta, _descripcion in SCOPES_VISIBLES}
+    nombres[CONCLUSIONS_SCOPE] = _("Usar mis resultados de Alta Costura para recomendarme")
+    actual = datos["current"]
+    permisos = []
+    for scope, nombre in nombres.items():
+        vence = actual["expires_at"].get(scope)
+        permisos.append({
+            "nombre": nombre,
+            "activo": actual["scopes"][scope],
+            "vence": timezone.datetime.fromisoformat(vence) if vence else None,
+        })
+    return {
+        "permisos": permisos,
+        "decisiones": [
+            {"fecha": d["created_at"], "nombre": nombres.get(d["scope"], d["scope"]), "concedido": d["allowed"]}
+            for d in datos["recent_decisions"]
+        ],
+        "total_decisiones": datos["decision_count"],
+        "hay_medidas": datos["data_categories"]["measurements_recorded"],
+        "hay_memoria": datos["data_categories"]["commercial_memory_recorded"],
+    }
+
+
+@never_cache
+@login_required
+@require_GET
+def recibo(request):
+    """Recibo privado de permisos propios: no equivale a aprobar otra finalidad.
+
+    Se muestra como pagina; con `?formato=json` se descarga el mismo registro
+    para conservarlo."""
+    datos = _datos_del_recibo(request.user, timezone.now())
+    if request.GET.get("formato") == "json":
+        response = JsonResponse(datos, json_dumps_params={"indent": 2})
+        response["Content-Disposition"] = 'attachment; filename="gotogym-permisos.json"'
+    else:
+        response = render(request, "vendedor/recibo.html", _contexto_de_la_pagina(datos))
     response["Cache-Control"] = "private, no-store"
     response["X-Content-Type-Options"] = "nosniff"
     return response

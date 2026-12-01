@@ -117,6 +117,22 @@
 .account-address-list input:disabled + span { opacity: .55; }
 .account-personalizacion { border: 0; margin: 0; padding: 0; min-width: 0; }
 .account-link-button { background: none; border: none; cursor: pointer; padding: 0; font: inherit; }
+/* Fila de enlaces y botones con aspecto de enlace, separados entre si y del
+   texto que los rodea. */
+.account-decisiones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6, 32px); margin: var(--space-5) 0; }
+.account-decisiones form { margin: 0; }
+.account-decisiones button.editorial-text-link { padding: 0 0 5px; border: 0; border-bottom: 1px solid currentColor; background: none; font-family: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; }
+/* El area de toque alta crece hacia arriba: el subrayado queda junto al texto. */
+.account-decisiones .editorial-text-link { display: inline-flex; align-items: flex-end; }
+/* Registro de permisos: tres columnas cortas que caben tambien en un telefono.
+   Dos clases para ganarle a las medidas de .legal-table, declaradas mas abajo. */
+.legal-table.permisos-tabla table { min-width: 0; }
+.legal-table.permisos-tabla th { width: auto; }
+.account-panel h2.permisos-subtitulo { margin-top: 36px; }
+.permisos-nota { margin-top: var(--space-5); }
+@media (max-width: 560px) {
+  .legal-table.permisos-tabla th, .legal-table.permisos-tabla td { padding-right: 7px; padding-left: 7px; font-size: .76rem; letter-spacing: 0; }
+}
 .account-address-list label small { display: block; color: var(--ed-muted); margin-top: 2px; }
 .account-address-list .account-security { margin: var(--space-3) 0 0 26px; }
 .account-address-list .account-actions { margin: var(--space-2) 0 0 26px; justify-content: flex-start; }

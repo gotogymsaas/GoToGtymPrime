@@ -383,6 +383,10 @@ body.panel-shell {
 /* Un solo campo con su boton al lado, en la misma linea y alineados por abajo. */
 .panel-shell .form-inline { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--space-3); }
 .panel-shell .form-inline label { display: grid; gap: var(--space-2); flex: 0 1 320px; min-width: 0; margin: 0; color: var(--pq-muted); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+/* Formulario corto de una columna (campo, boton y aclaracion): sin esto el
+ * boton queda pegado al campo y la aclaracion al boton. */
+.panel-shell .form-stack { display: grid; justify-items: start; gap: var(--space-4); margin: 0; }
+.panel-shell .form-stack p { margin: 0; }
 /* Una fila de acciones que cuelga directamente de un panel se separa de lo
  * que tiene arriba; dentro de una rejilla de formulario ya la separa el gap. */
 .panel-shell .panel > .form-actions { margin-top: var(--space-4); }

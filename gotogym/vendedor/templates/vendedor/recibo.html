@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}{% trans "Registro de mis permisos" %} | GoToGym{% endblock %}
+{% block meta_robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/editorial_pages.css' %}?v=20261201-permisos">{% endblock %}
+{% block content %}
+<div class="editorial-page">
+  <header class="editorial-hero editorial-hero--compact"><div class="editorial-shell"><p class="editorial-kicker">{% trans "Tus decisiones" %}</p><h1 class="editorial-title">{% trans "Registro de mis permisos" %}</h1><p class="editorial-lead">{% trans "Los permisos de personalización que diste a Quantum Coach en la tienda y cada cambio que hiciste." %}</p></div></header>
+  <section class="editorial-section editorial-section--mist">
+    <div class="editorial-shell account-layout">
+      <div class="account-panel account-field--full">
+        <h2>{% trans "Permisos actuales" %}</h2>
+        <div class="legal-table permisos-tabla" role="region" aria-label="{% trans 'Permisos actuales' %}" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">{% trans "Permiso" %}</th><th scope="col">{% trans "Estado" %}</th><th scope="col">{% trans "Vence" %}</th></tr></thead>
+            <tbody>
+              {% for permiso in permisos %}
+              <tr>
+                <td>{{ permiso.nombre }}</td>
+                <td>{% if permiso.activo %}<strong>{% trans "Activado" %}</strong>{% else %}{% trans "Desactivado" %}{% endif %}</td>
+                <td>{{ permiso.vence|date:"j M Y"|default:"—" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="permisos-subtitulo">{% trans "Datos guardados en la tienda" %}</h2>
+        <ul>
+          <li>{% trans "Medidas para tallas" %}: {% if hay_medidas %}{% trans "hay datos guardados" %}{% else %}{% trans "no hay datos" %}{% endif %}</li>
+          <li>{% trans "Elecciones recordadas del chat" %}: {% if hay_memoria %}{% trans "hay datos guardados" %}{% else %}{% trans "no hay datos" %}{% endif %}</li>
+        </ul>
+      </div>
+
+      <div class="account-panel account-field--full">
+        <h2>{% trans "Historial de cambios" %}</h2>
+        {% if decisiones %}
+        <p>{% blocktrans with mostrados=decisiones|length total=total_decisiones %}Se muestran {{ mostrados }} de {{ total }} cambios, del más reciente al más antiguo.{% endblocktrans %}</p>
+        <div class="legal-table permisos-tabla" role="region" aria-label="{% trans 'Historial de cambios' %}" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">{% trans "Fecha" %}</th><th scope="col">{% trans "Permiso" %}</th><th scope="col">{% trans "Cambio" %}</th></tr></thead>
+            <tbody>
+              {% for decision in decisiones %}
+              <tr>
+                <td>{{ decision.fecha|date:"j M Y, H:i" }}</td>
+                <td>{{ decision.nombre }}</td>
+                <td>{% if decision.concedido %}{% trans "Activado" %}{% else %}{% trans "Desactivado" %}{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p>{% trans "Todavía no has cambiado ningún permiso." %}</p>
+        {% endif %}
+        <p class="account-address-hint permisos-nota">{% trans "Este registro es solo de la tienda: no incluye permisos de otras aplicaciones de GoToGym." %}</p>
+        <div class="account-decisiones">
+          <a class="editorial-text-link" href="{% url 'edit_profile' %}#decisiones">{% trans "← Volver a mi cuenta" %}</a>
+          <a class="editorial-text-link" href="?formato=json" download>{% trans "Descargar este registro (JSON)" %}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -34,7 +34,7 @@
 <div class="grid-two">
   <div class="panel">
     <h2>{% if tarjeta.status == 'active' %}Bloquear{% else %}Desbloquear{% endif %}</h2>
-    <form method="post" action="{% url 'admin_gift_card_toggle' tarjeta.pk %}">
+    <form method="post" action="{% url 'admin_gift_card_toggle' tarjeta.pk %}" class="form-stack">
       {% csrf_token %}
       {% if tarjeta.status == 'active' %}
       <input type="text" name="reason" maxlength="255" placeholder="Motivo (queda registrado)" aria-label="Motivo del bloqueo">
@@ -47,7 +47,7 @@
   </div>
   <div class="panel">
     <h2>Reenviar el correo</h2>
-    <form method="post" action="{% url 'admin_gift_card_resend' tarjeta.pk %}">
+    <form method="post" action="{% url 'admin_gift_card_resend' tarjeta.pk %}" class="form-stack">
       {% csrf_token %}
       <input type="email" name="recipient_email" value="{{ tarjeta.recipient_email }}" aria-label="Correo del destinatario">
       <button type="submit" class="button">Reenviar</button>

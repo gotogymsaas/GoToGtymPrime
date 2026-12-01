@@ -49,7 +49,7 @@
 {% if next_statuses %}
 <div class="panel">
   <h2>Actualizar estado</h2>
-  <form method="post" action="{% url 'admin_order_update_status' order.order_number %}">
+  <form method="post" action="{% url 'admin_order_update_status' order.order_number %}" class="form-stack">
     {% csrf_token %}
     <select name="order_status" aria-label="Nuevo estado del pedido">
       {% for value, label in next_statuses %}
@@ -67,13 +67,13 @@
 {% if puede_editar_guia %}
 <div class="panel">
   <h2>Guía de envío</h2>
-  <form method="post" action="{% url 'admin_order_update_tracking' order.order_number %}">
+  <form method="post" action="{% url 'admin_order_update_tracking' order.order_number %}" class="form-stack">
     {% csrf_token %}
     <input type="text" name="tracking_code" maxlength="64" value="{{ order.shipping_quote.tracking_code }}"
            placeholder="Número de guía" aria-label="Número de guía">
     <button type="submit">Guardar</button>
+    <p><small>El cliente la ve en el detalle de su pedido.</small></p>
   </form>
-  <p><small>El cliente la ve en el detalle de su pedido.</small></p>
 </div>
 {% endif %}
 

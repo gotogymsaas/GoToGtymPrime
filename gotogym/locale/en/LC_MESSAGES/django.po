@@ -5154,3 +5154,65 @@ msgstr "Men's dark gray zip jacket - on model"
 
 msgid "Chaqueta gris oscuro con cremallera para caballero - vista lateral"
 msgstr "Men's dark gray zip jacket - side view"
+
+# Registro de permisos de personalizacion
+msgid "Registro de mis permisos"
+msgstr "My permission record"
+
+msgid "Tus decisiones"
+msgstr "Your decisions"
+
+msgid "Los permisos de personalización que diste a Quantum Coach en la tienda y cada cambio que hiciste."
+msgstr "The personalization permissions you gave Quantum Coach in the Shop and every change you made."
+
+msgid "Permisos actuales"
+msgstr "Current permissions"
+
+msgid "Permiso"
+msgstr "Permission"
+
+msgid "Vence"
+msgstr "Expires"
+
+msgid "Activado"
+msgstr "On"
+
+msgid "Desactivado"
+msgstr "Off"
+
+msgid "Datos guardados en la tienda"
+msgstr "Data saved in the Shop"
+
+msgid "Elecciones recordadas del chat"
+msgstr "Choices remembered from the chat"
+
+msgid "hay datos guardados"
+msgstr "data saved"
+
+msgid "no hay datos"
+msgstr "no data"
+
+msgid "Historial de cambios"
+msgstr "Change history"
+
+#, python-format
+msgid "Se muestran %(mostrados)s de %(total)s cambios, del más reciente al más antiguo."
+msgstr "Showing %(mostrados)s of %(total)s changes, newest first."
+
+msgid "Cambio"
+msgstr "Change"
+
+msgid "Todavía no has cambiado ningún permiso."
+msgstr "You have not changed any permission yet."
+
+msgid "Este registro es solo de la tienda: no incluye permisos de otras aplicaciones de GoToGym."
+msgstr "This record covers the Shop only: it does not include permissions from other GoToGym apps."
+
+msgid "← Volver a mi cuenta"
+msgstr "← Back to my account"
+
+msgid "Descargar este registro (JSON)"
+msgstr "Download this record (JSON)"
+
+msgid "Usar mis resultados de Alta Costura para recomendarme"
+msgstr "Use my Haute Couture results to recommend for me"

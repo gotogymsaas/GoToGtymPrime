@@ -18,7 +18,7 @@
   <h2>Mensaje</h2>
   <p style="white-space: pre-wrap;">{{ solicitud.mensaje }}</p>
 </div>
-<form class="panel" method="post" action="{% url 'admin_atencion_estado' solicitud.pk %}">
+<form class="panel form-stack" method="post" action="{% url 'admin_atencion_estado' solicitud.pk %}">
   {% csrf_token %}
   <label for="id_estado">Estado</label>
   <select name="estado" id="id_estado">
