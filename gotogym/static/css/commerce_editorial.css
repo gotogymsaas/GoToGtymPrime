@@ -156,12 +156,15 @@
 .shop-pdp__breadcrumb { padding: 22px 0; color: rgba(248,249,250,.5); font-size: .78rem; }
 .shop-pdp__breadcrumb a { color: rgba(248,249,250,.72); text-decoration: none; }
 .shop-pdp__breadcrumb a:hover { color: var(--shop-turquoise); }
-/* La galeria es 4:5, asi que su alto lo fija el ancho. El ancho se deriva del
-   alto de la ventana descontando cabecera, migas y miniaturas (~232px), para
-   que la foto entera quepa en la primera pantalla. Piso de 340px en ventanas
-   bajas. */
+/* La galeria es 4:5, asi que su alto lo fija el ancho: con la columna a
+   1.05fr la foto media ~650x810px y no cabia en una pantalla de portatil
+   (habia que hacer scroll para ver la prenda entera). El ancho se deriva
+   del alto de la ventana: la foto queda tan alta como la ventana, asi que
+   la prenda se ve casi completa con un scroll corto. Reservar tambien el
+   alto de navbar y miniaturas (foto 100% visible sin scroll) la dejaba
+   demasiado pequena en portatiles. Piso de 380px para ventanas bajas. */
 .shop-pdp__layout {
-  --pdp-gallery-w: min(640px, max(340px, calc((100vh - 232px) * .8)));
+  --pdp-gallery-w: min(640px, max(380px, calc(100vh * .8)));
   display: grid;
   grid-template-columns: minmax(0, var(--pdp-gallery-w)) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
@@ -302,22 +305,6 @@
   0%   { opacity: .35; transform: scale(.94); }
   55%  { opacity: 1;   transform: scale(1.04); }
   100% { opacity: 1;   transform: scale(1); }
-}
-
-/* Dos columnas en pantallas de portatil: se aprieta el aire de la columna de
-   datos para que la talla y "Anadir al carrito" entren sin desplazarse. */
-@media (min-width: 981px) and (max-height: 960px) {
-  .shop-pdp__breadcrumb { padding: 12px 0; }
-  .shop-pdp__info { padding-top: 0; }
-  .shop-pdp__category { margin-bottom: 8px; }
-  .shop-pdp__title { margin-bottom: 10px; font-size: clamp(1.8rem, 4.2vh, 2.6rem); line-height: 1.04; }
-  .shop-pdp__review-note { margin-bottom: 8px; }
-  .shop-pdp__price { margin-bottom: 12px; }
-  .shop-pdp__description { max-width: 640px; margin-bottom: 14px; font-size: .92rem; line-height: 1.55; }
-  .shop-pdp__size-guide { margin-bottom: 14px; padding-top: 12px; }
-  .shop-pdp__form { padding-top: 14px; }
-  /* Con la galeria angosta las miniaturas se encogen para caber todas. */
-  .shop-pdp__layout .pdp-gallery__thumb { flex: 0 1 64px; min-width: 48px; }
 }
 
 /* Barra de compra fija para pantallas de una columna: aparece cuando el boton
