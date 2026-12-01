@@ -57,7 +57,7 @@ echo "[validate] ruff (lint)..."
 "${PY}" -m ruff check gotogym || fail "ruff encontro errores de lint (puedes aplicar los arreglos automaticos con: ${PY} -m ruff check gotogym --fix)."
 
 echo "[validate] arquitectura (dependencias entre apps)..."
-(cd "${ROOT_DIR}/gotogym" && PYTHONPATH=. "${PY}" -c "from importlinter.cli import lint_imports_command as c; c()" --config ../pyproject.toml >/dev/null)   || fail "una app importa a otra en contra de la regla de capas (ver [tool.importlinter] en pyproject.toml; detalle: cd gotogym && PYTHONPATH=. lint-imports --config ../pyproject.toml)."
+(cd "${ROOT_DIR}/gotogym" && PYTHONPATH=. "${PY}" -c "from importlinter.cli import lint_imports_command as c; c()" ../pyproject.toml >/dev/null)   || fail "una app importa a otra en contra de la regla de capas (ver [tool.importlinter] en pyproject.toml; detalle: cd gotogym && PYTHONPATH=. lint-imports ../pyproject.toml)."
 
 echo "[validate] gobernanza de diseno (colores hexadecimales en plantillas)..."
 bash "${ROOT_DIR}/environments/frontend/check_design_governance.sh" >/dev/null \

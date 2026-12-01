@@ -26,7 +26,7 @@ echo "[backend] Ejecutando ruff (lint)..."
 ruff check "${ROOT_DIR}/gotogym"
 
 echo "[backend] Ejecutando import-linter (dependencias entre apps)..."
-(cd "${ROOT_DIR}/gotogym" && PYTHONPATH=. lint-imports --config ../pyproject.toml)
+(cd "${ROOT_DIR}/gotogym" && PYTHONPATH=. lint-imports ../pyproject.toml)
 
 echo "[backend] Ejecutando mypy (tipos)..."
 # El backlog inicial (17 errores reales, ver historial de pyproject.toml)
