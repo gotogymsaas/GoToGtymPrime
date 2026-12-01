@@ -41,7 +41,7 @@
               <input type="radio" name="direccion_predeterminada" value="{{ item.direccion.pk }}"
                      {% if item.direccion.is_default %}checked{% endif %}
                      form="form-predeterminada-{{ item.direccion.pk }}"
-                     onchange="this.form.submit()">
+                     data-autoenviar>
               <span>
                 <strong>{{ item.direccion.address_line }}</strong>{% if item.direccion.address_complement %}, {{ item.direccion.address_complement }}{% endif %}
                 <small>{{ item.direccion.city }}, {{ item.direccion.department }}{% if item.direccion.is_default %} · {% trans "Predeterminada" %}{% endif %}</small>
@@ -75,7 +75,7 @@
               </form>
             </details>
             <div class="account-actions">
-              <form method="post" action="{% url 'address_delete' item.direccion.pk %}" onsubmit="return confirm('{% trans "¿Eliminar esta dirección?" %}');">
+              <form method="post" action="{% url 'address_delete' item.direccion.pk %}" data-confirmar="{% trans "¿Eliminar esta dirección?" %}">
                 {% csrf_token %}
                 <button type="submit" class="editorial-text-link" style="background:none;border:none;cursor:pointer;">{% trans "Eliminar" %}</button>
               </form>
@@ -125,7 +125,7 @@
         <h2>Commercial personalization controls</h2>
         <p>You can view the permissions you gave the Shop Quantum Coach and revoke them at any time. Shopping and using your account do not require optional personalization.</p>
         <p><a class="editorial-text-link" href="{% url 'vendedor:privacy_receipt' %}" rel="nofollow">View my permission record</a></p>
-        <form method="post" action="{% url 'vendedor:privacy_revoke_all' %}" onsubmit="return confirm('Revoke all optional personalization and delete saved measurements and preferences from the Shop?');">
+        <form method="post" action="{% url 'vendedor:privacy_revoke_all' %}" data-confirmar="Revoke all optional personalization and delete saved measurements and preferences from the Shop?">
           {% csrf_token %}
           <input type="hidden" name="confirm" value="REVOCAR_PERSONALIZACION">
           <button type="submit" class="editorial-text-link" style="background:none;border:none;cursor:pointer;">Revoke all commercial personalization</button>
@@ -136,7 +136,7 @@
         <h2>Control de personalización comercial</h2>
         <p>Puedes consultar los permisos que concediste al Quantum Coach de la tienda y revocarlos en cualquier momento. Comprar y usar tu cuenta no requiere estos permisos opcionales.</p>
         <p><a class="editorial-text-link" href="{% url 'vendedor:privacy_receipt' %}" rel="nofollow">Consultar registro de mis permisos</a></p>
-        <form method="post" action="{% url 'vendedor:privacy_revoke_all' %}" onsubmit="return confirm('¿Revocar todos los permisos de personalización comercial y borrar medidas y recuerdos guardados en la tienda?');">
+        <form method="post" action="{% url 'vendedor:privacy_revoke_all' %}" data-confirmar="¿Revocar todos los permisos de personalización comercial y borrar medidas y recuerdos guardados en la tienda?">
           {% csrf_token %}
           <input type="hidden" name="confirm" value="REVOCAR_PERSONALIZACION">
           <button type="submit" class="editorial-text-link" style="background:none;border:none;cursor:pointer;">Revocar toda la personalización comercial</button>

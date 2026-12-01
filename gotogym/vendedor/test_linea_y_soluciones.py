@@ -81,7 +81,10 @@ class EnlaceAOtraSolucionTests(TestCase):
             'reply': 'Para tus rutinas está la app de Quantum Coach.', 'ui_actions': acciones,
             'meta': {'status': 'ok', 'agents_used': [], 'evidence_refs': []},
         })
-        return respuesta.sanear(validada, self.solicitud)
+        # El texto del boton sale en el idioma activo: se fija para no heredar
+        # el que haya dejado otra prueba.
+        with translation.override('es'):
+            return respuesta.sanear(validada, self.solicitud)
 
     def test_la_direccion_y_el_texto_los_pone_la_tienda(self):
         segura = self._sanear([{'type': 'open_solution', 'solution': 'coach_app',

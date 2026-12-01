@@ -252,6 +252,9 @@
 .legal-document p, .legal-document li { color: #45454a; line-height: 1.75; }
 .legal-document li + li { margin-top: 10px; }
 .legal-document a { color: var(--ed-sapphire); }
+/* La fecha de version de los terminos usa el gris de Tailwind, que sobre este
+   fondo no llega al contraste minimo de texto pequeno (4,5:1). */
+.legal-document .text-gray-500 { color: var(--ed-muted); }
 .legal-table { margin: 22px 0 8px; overflow-x: auto; border: 1px solid #d8d8d4; }
 .legal-table:focus-visible { outline: 2px solid var(--ed-turquoise-ink); outline-offset: 2px; }
 .legal-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .88rem; }

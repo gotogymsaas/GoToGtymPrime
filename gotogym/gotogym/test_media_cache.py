@@ -41,6 +41,14 @@ class CacheDeMediaTests(TestCase):
         self.assertEqual(segunda.status_code, 304)
         self.assertEqual(segunda['Cache-Control'], 'public, max-age=86400')
 
+    def test_las_fotos_se_entregan_con_su_tipo_de_imagen(self):
+        for extension, tipo in (('webp', 'image/webp'), ('avif', 'image/avif')):
+            (self.carpeta / f'foto.{extension}').write_bytes(b'no importa el contenido')
+            respuesta = self._pedir(f'/media/_prueba_cache_media/foto.{extension}', HTTP_ACCEPT_ENCODING='gzip')
+            self.assertEqual(respuesta['Content-Type'], tipo)
+            # Las fotos no se vuelven a comprimir.
+            self.assertNotIn('Content-Encoding', respuesta)
+
     def test_un_archivo_que_no_existe_no_se_cachea(self):
         respuesta = self._pedir('/media/_prueba_cache_media/no-existe.txt')
         self.assertEqual(respuesta.status_code, 404)

@@ -132,6 +132,5 @@ Falta `SITIO_URL` o tiene el valor equivocado.
 - **Caducidad del secreto SMTP** sin anotar (sección 8).
 - **Nombre visible del remitente** "DoNotReply" (sección 3.2); decisión de dejarlo así por ahora.
 - **`support@gotogym.store`** aparece en la firma y es a donde remiten los correos para dudas. Confirmar que existe y que alguien la lee.
-- **Los correos de pedido solo están traducidos al inglés.** En portugués salen en español.
 - **Probar con pagos reales.** Los correos de pedido confirmado y cancelado dependen de que el pago pueda aprobarse; mientras la pasarela de pago no esté activa no se pueden ejercitar en producción.
 - Las fotos de los productos en los correos se piden a `SITIO_URL`. Las que se suben desde el panel dependen de que los archivos subidos persistan entre despliegues.

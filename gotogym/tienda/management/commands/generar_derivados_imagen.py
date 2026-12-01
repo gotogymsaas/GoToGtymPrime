@@ -33,6 +33,13 @@ EXTENSIONES = {'.jpg', '.jpeg', '.png', '.jfif', '.webp'}
 # de percepcion.
 CALIDAD = {'AVIF': 46, 'WEBP': 72}
 
+# Una foto subida desde el panel que pesa menos que esto ya se sirve bien tal
+# cual: derivarla solo sumaria archivos al repositorio.
+PESO_MINIMO_DE_SUBIDA = 150_000
+# Una tarjeta y la galeria de la ficha se cubren con dos anchos; mas
+# multiplicaria el peso del repositorio.
+ANCHOS_DE_SUBIDA = (400, 960)
+
 
 class Command(BaseCommand):
     help = 'Crea derivados AVIF/WebP responsivos de las imágenes de catálogo y editoriales.'
@@ -43,12 +50,15 @@ class Command(BaseCommand):
             help='Regenera también los derivados que ya están al día.')
 
     def _origenes(self):
-        """(etiqueta, directorio raiz, prefijo dentro del manifiesto)."""
+        """(etiqueta, directorio raiz, prefijo dentro del manifiesto, patron,
+        peso minimo, anchos)."""
         estaticos = raiz_estaticos()
         medios = Path(settings.MEDIA_ROOT)
         return [
-            ('catálogo', estaticos / 'product_media', 'product_media'),
-            ('editorial', medios / 'products' / 'Imagenes Home', 'media/products/Imagenes Home'),
+            ('catálogo', estaticos / 'product_media', 'product_media', '**/*', 0, ANCHOS),
+            ('editorial', medios / 'products' / 'Imagenes Home', 'media/products/Imagenes Home', '**/*', 0, ANCHOS),
+            # Sin subcarpetas: la editorial ya va arriba.
+            ('subidas', medios / 'products', 'media/products', '*', PESO_MINIMO_DE_SUBIDA, ANCHOS_DE_SUBIDA),
         ]
 
     def handle(self, *args, **opciones):
@@ -62,21 +72,26 @@ class Command(BaseCommand):
         generados = 0
         omitidos = 0
 
-        for etiqueta, raiz, prefijo in self._origenes():
+        nombres_usados = set()
+        for etiqueta, raiz, prefijo, patron, peso_minimo, anchos_pedidos in self._origenes():
             if not raiz.exists():
                 self.stdout.write(self.style.WARNING(
                     f'sin carpeta {etiqueta}: {raiz}'))
                 continue
 
-            for origen in sorted(raiz.rglob('*')):
+            for origen in sorted(raiz.glob(patron)):
                 if not origen.is_file() or origen.suffix.lower() not in EXTENSIONES:
                     continue
-                if raiz_derivados() in origen.parents:
+                if raiz_derivados() in origen.parents or origen.stat().st_size < peso_minimo:
                     continue
 
                 relativa = origen.relative_to(raiz).as_posix()
                 clave_manifiesto = f'{prefijo}/{relativa}'
                 nombre = clave_desde_ruta(clave_manifiesto)
+                # `foto.png` y `foto.webp` no pueden compartir derivados.
+                if nombre in nombres_usados:
+                    nombre = f'{nombre}-{origen.suffix.lower().lstrip(".")}'
+                nombres_usados.add(nombre)
 
                 try:
                     with Image.open(origen) as imagen:
@@ -89,7 +104,7 @@ class Command(BaseCommand):
                         formatos_generados = {}
                         for extension, formato_pil, _tipo in FORMATOS:
                             anchos_hechos = []
-                            for ancho in ANCHOS:
+                            for ancho in anchos_pedidos:
                                 if ancho > ancho_original:
                                     continue
                                 salida = destino_raiz / f'{nombre}-{ancho}.{extension}'

@@ -1,4 +1,135 @@
 {
+  "media/products/Camiseta_DryFit_Pro.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-dryfit-pro"
+  },
+  "media/products/Camiseta_DryFit_Pro_yLwZK1A.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-dryfit-pro-ylwzk1a"
+  },
+  "media/products/Camiseta_RunFree_Reflect.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-runfree-reflect"
+  },
+  "media/products/Chorcito_2.png": {
+    "alto": 617,
+    "ancho": 464,
+    "formatos": {
+      "avif": [
+        400
+      ],
+      "webp": [
+        400
+      ]
+    },
+    "nombre": "media-products-chorcito-2"
+  },
+  "media/products/Conjunto_3.png": {
+    "alto": 856,
+    "ancho": 903,
+    "formatos": {
+      "avif": [
+        400
+      ],
+      "webp": [
+        400
+      ]
+    },
+    "nombre": "media-products-conjunto-3"
+  },
+  "media/products/GIVELO-SS-JERSEY-GRAPHENE-GREEN-1_1239eeff-b8fd-4b9c-85b7-9dfed4231db7.webp": {
+    "alto": 2000,
+    "ancho": 1500,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-givelo-ss-jersey-graphene-green-1-1239eeff-b8fd-4b9c-85b7-9dfed4231db7"
+  },
+  "media/products/GIVELO-SS-JERSEY-GRAPHENE-GREEN-1_1239eeff-b8fd-4b9c-85b7-9dfed4231db7_Or8Cvqi.webp": {
+    "alto": 2000,
+    "ancho": 1500,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-givelo-ss-jersey-graphene-green-1-1239eeff-b8fd-4b9c-85b7-9dfed4231db7-or8cvqi"
+  },
+  "media/products/IMG_9286.jpg": {
+    "alto": 3372,
+    "ancho": 2478,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-img-9286"
+  },
+  "media/products/IMG_9347_2.jpg": {
+    "alto": 2299,
+    "ancho": 2349,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-img-9347-2"
+  },
   "media/products/Imagenes Home/WhatsApp Image 2026-07-21 at 6.53.18 PM (4).jpeg": {
     "alto": 1600,
     "ancho": 1066,
@@ -212,6 +343,514 @@
       ]
     },
     "nombre": "media-products-imagenes-home-tenis-saque"
+  },
+  "media/products/Leggings_PowerStretch.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-leggings-powerstretch"
+  },
+  "media/products/Leggings_PowerStretch_x0EgZyB.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-leggings-powerstretch-x0egzyb"
+  },
+  "media/products/Leggins_gris_dama.jpg": {
+    "alto": 2384,
+    "ancho": 1516,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-leggins-gris-dama"
+  },
+  "media/products/Mallas_FastTrack.png": {
+    "alto": 1536,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-mallas-fasttrack"
+  },
+  "media/products/Mallas_FastTrack_35UFRrL.png": {
+    "alto": 1536,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-mallas-fasttrack-35ufrrl"
+  },
+  "media/products/Rompevientos_SpeedWind.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-rompevientos-speedwind"
+  },
+  "media/products/Rompevientos_SpeedWind_O4BH5HX.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-rompevientos-speedwind-o4bh5hx"
+  },
+  "media/products/Short_FlexLite.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-short-flexlite"
+  },
+  "media/products/Short_FlexLite_Ej7edq1.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-short-flexlite-ej7edq1"
+  },
+  "media/products/Short_TrailGrip.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-short-trailgrip"
+  },
+  "media/products/Short_TrailGrip_1h95hqZ.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-short-trailgrip-1h95hqz"
+  },
+  "media/products/Sudadera_Core_Performance.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-sudadera-core-performance"
+  },
+  "media/products/Sudadera_Core_Performance_4SpJQWZ.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-sudadera-core-performance-4spjqwz"
+  },
+  "media/products/Tank_Top_AirFlow.png": {
+    "alto": 1024,
+    "ancho": 1024,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-tank-top-airflow"
+  },
+  "media/products/VERBAL_6.png": {
+    "alto": 1350,
+    "ancho": 900,
+    "formatos": {
+      "avif": [
+        400
+      ],
+      "webp": [
+        400
+      ]
+    },
+    "nombre": "media-products-verbal-6"
+  },
+  "media/products/WhatsApp_Image_2026-07-21_at_6.53.19_PM_9.jpeg": {
+    "alto": 1600,
+    "ancho": 1066,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-whatsapp-image-2026-07-21-at-6-53-19-pm-9"
+  },
+  "media/products/camiseta_blanca_geometrica_caballero_1.webp": {
+    "alto": 1500,
+    "ancho": 1200,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-blanca-geometrica-caballero-1"
+  },
+  "media/products/camiseta_blanca_geometrica_caballero_2.webp": {
+    "alto": 1500,
+    "ancho": 1200,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-blanca-geometrica-caballero-2"
+  },
+  "media/products/camiseta_blanca_geometrica_caballero_3.webp": {
+    "alto": 1500,
+    "ancho": 1200,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-blanca-geometrica-caballero-3"
+  },
+  "media/products/camiseta_blanca_geometrica_caballero_4.webp": {
+    "alto": 1500,
+    "ancho": 1200,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-camiseta-blanca-geometrica-caballero-4"
+  },
+  "media/products/chaqueta_blanca_hexagonal_caballero_1.webp": {
+    "alto": 2000,
+    "ancho": 1740,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-blanca-hexagonal-caballero-1"
+  },
+  "media/products/chaqueta_blanca_hexagonal_caballero_2.webp": {
+    "alto": 1997,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-blanca-hexagonal-caballero-2"
+  },
+  "media/products/chaqueta_blanca_hexagonal_caballero_3.webp": {
+    "alto": 1536,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-blanca-hexagonal-caballero-3"
+  },
+  "media/products/chaqueta_gris_caballero_1.webp": {
+    "alto": 1463,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-gris-caballero-1"
+  },
+  "media/products/chaqueta_gris_caballero_2.webp": {
+    "alto": 1709,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-gris-caballero-2"
+  },
+  "media/products/chaqueta_gris_caballero_3.webp": {
+    "alto": 1688,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-gris-caballero-3"
+  },
+  "media/products/chaqueta_negra_paneles_hexagonales_caballero_1.webp": {
+    "alto": 1487,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-negra-paneles-hexagonales-caballero-1"
+  },
+  "media/products/chaqueta_negra_paneles_hexagonales_caballero_2.webp": {
+    "alto": 1752,
+    "ancho": 2000,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-chaqueta-negra-paneles-hexagonales-caballero-2"
+  },
+  "media/products/saco_negro_gris_dama.jpg": {
+    "alto": 1575,
+    "ancho": 1492,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-saco-negro-gris-dama"
+  },
+  "media/products/top_blanco_hexagonal_dama_1.webp": {
+    "alto": 902,
+    "ancho": 1290,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-top-blanco-hexagonal-dama-1"
+  },
+  "media/products/top_blanco_hexagonal_dama_2.webp": {
+    "alto": 1015,
+    "ancho": 1931,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-top-blanco-hexagonal-dama-2"
+  },
+  "media/products/top_gris_panel_negro_dama_3.webp": {
+    "alto": 1500,
+    "ancho": 1200,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-top-gris-panel-negro-dama-3"
+  },
+  "media/products/top_naranja_geometrico_dama_1.webp": {
+    "alto": 1032,
+    "ancho": 1516,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-top-naranja-geometrico-dama-1"
+  },
+  "media/products/top_naranja_geometrico_dama_2.webp": {
+    "alto": 1086,
+    "ancho": 1479,
+    "formatos": {
+      "avif": [
+        400,
+        960
+      ],
+      "webp": [
+        400,
+        960
+      ]
+    },
+    "nombre": "media-products-top-naranja-geometrico-dama-2"
   },
   "product_media/products/IMG_9286.jpg": {
     "alto": 3372,

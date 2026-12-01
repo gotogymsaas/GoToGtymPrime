@@ -133,7 +133,7 @@ class PaginasDeErrorTests(TestCase):
 
     def test_las_paginas_salen_en_el_idioma_de_la_url(self):
         self.assertContains(self.cliente.get('/en/no-existe/'), 'Page not found', status_code=404)
-        self.assertContains(self.cliente.get('/pt/nao-existe/'), 'Página não encontrada', status_code=404)
+        self.assertContains(self.cliente.get('/es/no-existe/'), 'Página no encontrada', status_code=404)
 
     def test_el_404_funciona_con_sesion_iniciada(self):
         usuario = get_user_model().objects.create_user(

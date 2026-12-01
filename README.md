@@ -146,16 +146,17 @@ tipos, migraciones pendientes y pruebas). Detalles en
 
 ## 🌍 Soporte Multi-idioma
 
-El proyecto soporta 3 idiomas:
+El proyecto soporta 2 idiomas:
 - 🇪🇸 Español (por defecto)
 - 🇬🇧 English
-- 🇧🇷 Português (catálogo parcial, sin selector)
+
+Las direcciones antiguas en portugués (`/pt/...`) redirigen a la misma página en español.
 
 Con el selector en inglés, todo el sitio de cara al cliente sale en inglés: tienda, carrito, checkout, cuenta, área de afiliados, Journal, políticas, términos y correos. Los correos del pedido salen en el idioma en que se hizo la compra (`Order.language`).
 
 **Cómo agregar o cambiar un texto**
 1. Envuélvelo: `{% trans "..." %}` / `{% blocktrans %}` en plantillas; `gettext` / `gettext_lazy` en Python (no uses `_`, a veces es una variable descartable).
-2. Agrega su traducción en `gotogym/locale/en/LC_MESSAGES/django.po` y recompila `django.mo` (`python manage.py compilemessages`, o con `polib` si no tienes gettext, como en Windows).
+2. Agrega su traducción en `gotogym/locale/en/LC_MESSAGES/django.po` y recompila `django.mo` (`python manage.py compilemessages`, o con `Tools/i18n/msgfmt.py` de Python o `polib` si no tienes gettext, como en Windows).
 3. Los textos largos (políticas, términos, Journal) viven en módulos o plantillas por idioma: `politicas_contenido_en.py`, `terms_and_conditions_en.html`, `afiliados/terminos_en.html`, `blog/journal_en.py`.
 4. El contenido que viene de la base de datos (nombre y descripción de productos, categorías, colores, tallas) se traduce con el filtro `traducir`, que usa el `.po` como diccionario: un producto nuevo se ve en español hasta que su nombre se agregue al catálogo.
 

@@ -15,7 +15,7 @@ from django.utils.translation import gettext as _
 
 from gotogym import correo
 
-from .models import SolicitudAtencion
+from .models import SolicitudAtencion, SuscripcionBoletin
 
 logger = logging.getLogger(__name__)
 MAX_MENSAJE = 1000
@@ -38,6 +38,27 @@ def crear_solicitud(*, nombre, email, motivo, mensaje, origen, acepta_contacto, 
         solicitud.save(update_fields=['radicado'])
     _avisar(solicitud)
     return solicitud
+
+
+def suscribir_al_boletin(*, email, idioma, consentimiento, user=None):
+    """Alta (o nueva alta) en el boletin. El correo se guarda en minusculas para
+    que la misma direccion no quede dos veces."""
+    datos = {
+        'idioma': idioma[:5], 'consentimiento': consentimiento, 'activa': True,
+        'aceptada_en': timezone.now(), 'baja_en': None,
+    }
+    if user is not None and user.is_authenticated:
+        datos['user'] = user
+    suscripcion, _creada = SuscripcionBoletin.objects.update_or_create(
+        email=email.strip().lower(), defaults=datos,
+    )
+    return suscripcion
+
+
+def dar_de_baja_del_boletin(suscripcion):
+    suscripcion.activa = False
+    suscripcion.baja_en = timezone.now()
+    suscripcion.save(update_fields=['activa', 'baja_en'])
 
 
 def _avisar(solicitud):

@@ -25,7 +25,7 @@
         <td class="actions">
           {% if perms.auth.change_group %}<a class="ghost btn-sm" href="{% url 'admin_group_edit' group.pk %}">Editar</a>{% endif %}
           {% if perms.auth.delete_group %}
-          <form method="post" action="{% url 'admin_group_delete' group.pk %}" onsubmit="return confirm('¿Eliminar el grupo {{ group.name|escapejs }}? Los usuarios asignados perderán estos permisos.');">
+          <form method="post" action="{% url 'admin_group_delete' group.pk %}" data-confirmar="¿Eliminar el grupo {{ group.name }}? Los usuarios asignados perderán estos permisos.">
             {% csrf_token %}
             <button class="button btn-sm product-delete-button" type="submit">Eliminar</button>
           </form>

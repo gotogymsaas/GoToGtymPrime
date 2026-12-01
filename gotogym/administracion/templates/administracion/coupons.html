@@ -52,7 +52,7 @@
           </form>
           {% endif %}
           {% if perms.orders.delete_coupon %}
-          <form method="post" action="{% url 'admin_coupon_delete' coupon.pk %}" onsubmit="return confirm('¿Eliminar el cupón {{ coupon.code|escapejs }}? Esta acción no se puede deshacer.');">
+          <form method="post" action="{% url 'admin_coupon_delete' coupon.pk %}" data-confirmar="¿Eliminar el cupón {{ coupon.code }}? Esta acción no se puede deshacer.">
             {% csrf_token %}
             <button class="button btn-sm product-delete-button" type="submit">Eliminar</button>
           </form>

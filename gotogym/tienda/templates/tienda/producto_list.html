@@ -2,12 +2,13 @@
 {% load idiomas %}
 {% load i18n static %}
 
-{% block title %}{% trans "Store" %}{% endblock %}
+{% block title %}{% trans "Tienda" %} | GoToGym{% endblock %}
+{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% if pagina_canonica > 1 %}?page={{ pagina_canonica }}{% endif %}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/quantum_lens.css' %}?v=20260923-fringe-fix">
 <link rel="stylesheet" href="{% static 'css/editorial_pages.css' %}?v=20261017-responsive">
-<link rel="stylesheet" href="{% static 'css/commerce_editorial.css' %}?v=20261118-favoritos">
+<link rel="stylesheet" href="{% static 'css/commerce_editorial.css' %}?v=20261130-filtros">
 {% endblock %}
 
 {% block content %}

@@ -52,3 +52,29 @@ class SolicitudAtencion(models.Model):
 
     def __str__(self):
         return self.radicado or f'Solicitud {self.pk}'
+
+
+class SuscripcionBoletin(models.Model):
+    """Correo de quien pidio recibir novedades. Guarda el texto exacto que la
+    persona autorizo y cuando, que es la prueba que exige la proteccion de
+    datos. Una baja se conserva marcada, para no volver a escribirle."""
+
+    email = models.EmailField(unique=True)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name='suscripciones_boletin',
+    )
+    idioma = models.CharField(max_length=5)
+    consentimiento = models.TextField()
+    activa = models.BooleanField(default=True)
+    creada = models.DateTimeField(auto_now_add=True)
+    aceptada_en = models.DateTimeField()
+    baja_en = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-aceptada_en', '-pk']
+        verbose_name = _('suscripción al boletín')
+        verbose_name_plural = _('suscripciones al boletín')
+
+    def __str__(self):
+        return self.email

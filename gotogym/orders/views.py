@@ -322,6 +322,7 @@ def tarjeta_regalo(request):
         'meses_de_vigencia': tarjetas_regalo.MESES_DE_VIGENCIA,
         'largo_dedicatoria': tarjetas_regalo.LARGO_DEDICATORIA,
         'compras_pausadas': pausadas,
+        'seo_alternativas': True,
     })
 
 

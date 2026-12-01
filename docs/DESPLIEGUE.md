@@ -45,7 +45,7 @@ Las lee `gotogym/gotogym/settings.py`. Con `DEBUG` apagado y sin `DJANGO_SECRET_
 | `DJANGO_SECRET_KEY`, `DEBUG`, `DATABASE_URL` | Núcleo | Declaradas |
 | `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` | Dominios permitidos | Declaradas (`shop.gotogym.store` y el de Azure) |
 | `SECURE_PROXY_SSL_HEADER`, `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE`, `SECURE_SSL_REDIRECT` | HTTPS | Obligatorias y activas |
-| `SECURE_HSTS_SECONDS` | HSTS. Arranca en 3600 en producción; subir por etapas a 604800 y luego 31536000 | Sin declarar (usa 3600) |
+| `SECURE_HSTS_SECONDS` | HSTS. En producción vale 604800 (una semana) por defecto; subir después a 31536000 | Sin declarar (usa 604800) |
 | `SITIO_URL` | Dirección pública para los enlaces de los correos. Por defecto `https://gotogym.store`, que no es donde vive la tienda | Debe ser `https://shop.gotogym.store`; confirmar que está declarada antes de probar los enlaces |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL` | Correo real. Sin `EMAIL_HOST` los correos salen por consola. Valores y recursos en [Correo](#correo) | Declaradas el 17 de octubre de 2026; `probar_correo` entregó a la bandeja de entrada |
 | `PAYMENT_PROVIDER`, `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`, `PAYMENTS_MOCK_UI_ENABLED` | Pagos. Por defecto `mock` | Faltan |
@@ -110,7 +110,7 @@ Los enlaces de los correos de pedidos y afiliados se arman con `SITIO_URL`; el d
 - Los clientes de correo bloquean las imágenes hasta que la persona las permite, y algunos (Outlook de escritorio) no muestran imágenes WebP o AVIF: el correo se entiende sin ellas y usa el archivo original de cada foto.
 - La tipografía de marca (TT Norms) no se puede cargar en un correo; los correos usan Helvetica o Arial. El PDF de la tarjeta de regalo sí la lleva.
 - El nombre visible del remitente es "DoNotReply", no "GoToGym": lo toma Azure de la dirección dada de alta (MailFrom addresses → Display Name), no de `DEFAULT_FROM_EMAIL`. Se cambia dando de alta otra dirección en el recurso de correo; `DEFAULT_FROM_EMAIL` debe apuntar siempre a una dirección ya dada de alta, o Azure rechaza los envíos y los correos se pierden con un error solo en el log.
-- Los correos de pedido solo están traducidos al inglés (`gotogym/locale/en/LC_MESSAGES/django.po`); en portugués salen en español. Al agregar textos nuevos, editar el `.po` y recompilar el `.mo` con `polib` (no hay `msgfmt` en Windows), como indica el README.
+- Los correos de pedido en inglés salen de `gotogym/locale/en/LC_MESSAGES/django.po`. Al agregar textos nuevos, editar el `.po` y recompilar el `.mo` con `polib` (no hay `msgfmt` en Windows), como indica el README.
 - La cancelación automática de pedidos sin pagar (y su correo) solo se ejecuta cuando alguien abre el checkout. Hasta que `cancelar_pedidos_vencidos` se programe cada hora (ver Tareas periódicas), el aviso puede salir mucho después de las 48 horas en una tienda con poco tráfico.
 - El dominio publica **dos registros SPF**; solo puede haber uno. Debe quedar el que incluye `spf.protection.outlook.com` y `spf.azurecomm.net`, y borrarse el que solo incluye `spf.protection.outlook.com`. Se corrige en GoDaddy.
 - Con `PAYMENT_PROVIDER` sin declarar el pago es simulado y `PAYMENTS_MOCK_UI_ENABLED` está apagado: en producción no hay forma de aprobar un pago, así que la confirmación de pedido no se puede ejercitar hasta configurar Mercado Pago (o encender el panel de simulación de forma temporal, que `security_checklist` marca como hallazgo mientras esté activo).

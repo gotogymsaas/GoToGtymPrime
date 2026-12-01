@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 {% load idiomas %}
 {% load i18n static %}
-{% block title %}{{ producto.name|traducir }}{% endblock %}
+{% block title %}{{ producto.name|traducir }} | GoToGym{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/quantum_lens.css' %}?v=20260923-fringe-fix">
-<link rel="stylesheet" href="{% static 'css/commerce_editorial.css' %}?v=20261119-pdp-galeria-2">
+<link rel="stylesheet" href="{% static 'css/commerce_editorial.css' %}?v=20261130-pdp-barra">
 {% endblock %}
 
 {% block content %}
@@ -169,6 +169,15 @@
     </section>
     {% endif %}
   </div>
+
+  {% if in_stock %}
+  <div class="pdp-barra" data-pdp-barra hidden>
+    <p class="pdp-barra__precio" data-pdp-barra-precio></p>
+    <button type="button" class="pdp-barra__boton" data-pdp-barra-boton{% if single_variant %} data-comprar{% endif %}>
+      {% if single_variant %}{% trans "Añadir al carrito" %}{% elif sizes|length > 1 %}{% trans "Elegir talla y añadir" %}{% else %}{% trans "Elegir opción y añadir" %}{% endif %}
+    </button>
+  </div>
+  {% endif %}
 
   {% if related_cards %}
   <section class="shop-related" aria-labelledby="related-title">
@@ -431,6 +440,35 @@ document.addEventListener('DOMContentLoaded', function () {
   form.addEventListener('submit', function (event) {
     if (!campoVariante.value || !form.action) event.preventDefault();
   });
+
+  // --- Barra de compra en movil -----------------------------------------
+  var barra = document.querySelector('[data-pdp-barra]');
+  if (barra && 'IntersectionObserver' in window) {
+    var precioBarra = barra.querySelector('[data-pdp-barra-precio]');
+    var botonBarra = barra.querySelector('[data-pdp-barra-boton]');
+    var reflejarPrecio = function () {
+      precioBarra.textContent = '';
+      Array.prototype.forEach.call(precio.childNodes, function (nodo) {
+        precioBarra.appendChild(nodo.cloneNode(true));
+      });
+    };
+    reflejarPrecio();
+    new MutationObserver(reflejarPrecio).observe(precio, { childList: true, subtree: true, characterData: true });
+    new IntersectionObserver(function (entradas) {
+      barra.hidden = entradas[entradas.length - 1].isIntersecting;
+    }).observe(boton);
+    botonBarra.addEventListener('click', function () {
+      if (botonBarra.hasAttribute('data-comprar')) {
+        form.requestSubmit(boton);
+        return;
+      }
+      // Con varias opciones no se agrega nada a ciegas: se lleva a elegirlas.
+      var grupo = document.querySelector('.pdp-variant-group') || form;
+      grupo.scrollIntoView({ block: 'center' });
+      var primera = grupo.querySelector('button');
+      if (primera) primera.focus({ preventScroll: true });
+    });
+  }
 });
 </script>
 {% endblock %}

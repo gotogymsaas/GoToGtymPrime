@@ -1,4 +1,5 @@
 import logging
+from urllib.parse import quote
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
@@ -55,6 +56,7 @@ def home(request):
                 },
             },
         ],
+        alternativas=True,
     ))
     return render(request, 'logged_home.html', context)
 
@@ -97,6 +99,7 @@ def acerca_de(request):
         _('Acerca de GoToGym: marca y ciencia de materiales'),
         _('Propósito y valores de GoToGym y lo que dice la ciencia sobre el grafeno '
           'en la ropa deportiva, con sus fuentes.'),
+        alternativas=True,
     ))
 
 
@@ -105,6 +108,7 @@ def contacto(request):
     context.update(contexto_seo(
         gettext('Contacto | GoToGym'),
         gettext('Escríbenos o llámanos: atención sobre compras, productos, personalización y bienestar empresarial.'),
+        alternativas=True,
     ))
     return render(request, 'static_pages/contacto.html', context)
 
@@ -188,6 +192,15 @@ def ruta_antigua_de_afiliados(request, resto):
     """/<idioma>/influencer/... -> /<idioma>/afiliados/... (301), con la
     misma cadena de consulta."""
     destino = request.path.replace('/influencer/', '/afiliados/', 1)
+    if request.META.get('QUERY_STRING'):
+        destino = f"{destino}?{request.META['QUERY_STRING']}"
+    return HttpResponsePermanentRedirect(destino)
+
+
+def ruta_en_portugues_retirada(request, resto=None):
+    """/pt/... -> /es/... (301), con la misma cadena de consulta. El destino
+    siempre empieza por /es/, asi que no puede salir del sitio."""
+    destino = f'/es/{quote(resto or "")}'
     if request.META.get('QUERY_STRING'):
         destino = f"{destino}?{request.META['QUERY_STRING']}"
     return HttpResponsePermanentRedirect(destino)

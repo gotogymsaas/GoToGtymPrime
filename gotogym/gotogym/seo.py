@@ -32,11 +32,16 @@ def url_absoluta(request, ruta):
     return request.build_absolute_uri(ruta)
 
 
-def contexto_seo(titulo, descripcion, *, tipo='website', imagen=None, datos=None):
+def contexto_seo(titulo, descripcion, *, tipo='website', imagen=None, datos=None, alternativas=False):
     """Datos que la plantilla base imprime como metadatos (descripcion, Open
     Graph) y como JSON-LD. Una sola fuente por pagina: la descripcion sirve a
-    la vez para el buscador y para las vistas previas al compartir."""
+    la vez para el buscador y para las vistas previas al compartir.
+
+    `alternativas` declara las versiones de la pagina en cada idioma
+    (hreflang): solo para paginas publicas traducidas."""
     contexto = {'seo_title': titulo, 'seo_description': recortar(descripcion), 'seo_type': tipo}
+    if alternativas:
+        contexto['seo_alternativas'] = True
     if imagen:
         contexto['seo_image'] = imagen
     if datos:

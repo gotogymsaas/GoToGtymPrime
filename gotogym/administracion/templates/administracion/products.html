@@ -24,13 +24,13 @@
 {% if perms.inventory.change_inventory %}
 <div class="panel stat-form" style="margin-bottom: var(--space-4); display:flex; align-items:center; gap: var(--space-3); flex-wrap: wrap;">
   <span>Inventario de todas las variantes</span>
-  <form method="post" action="{% url 'admin_inventory_bulk_set' %}" onsubmit="return confirm('¿Llevar a 0 el stock de todas las variantes? La tienda quedará sin unidades disponibles.');">
+  <form method="post" action="{% url 'admin_inventory_bulk_set' %}" data-confirmar="¿Llevar a 0 el stock de todas las variantes? La tienda quedará sin unidades disponibles.">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ request.get_full_path }}">
     <input type="hidden" name="cantidad" value="0">
     <button class="danger btn-sm" type="submit">Llevar todo a 0</button>
   </form>
-  <form method="post" action="{% url 'admin_inventory_bulk_set' %}" onsubmit="return confirm('¿Dejar todas las variantes con 5 unidades? Se reemplaza el stock actual de cada una.');">
+  <form method="post" action="{% url 'admin_inventory_bulk_set' %}" data-confirmar="¿Dejar todas las variantes con 5 unidades? Se reemplaza el stock actual de cada una.">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ request.get_full_path }}">
     <input type="hidden" name="cantidad" value="5">
@@ -79,7 +79,7 @@
         <td class="actions">
           {% if perms.products.change_product %}<a class="ghost btn-sm" href="{% url 'admin_product_edit' product.pk %}">Editar</a>{% endif %}
           {% if perms.products.delete_product %}
-          <form method="post" action="{% url 'admin_product_delete' product.pk %}" onsubmit="return confirm('¿Eliminar {{ product.name|escapejs }} del catálogo? Esta acción no se puede deshacer.');">
+          <form method="post" action="{% url 'admin_product_delete' product.pk %}" data-confirmar="¿Eliminar {{ product.name }} del catálogo? Esta acción no se puede deshacer.">
             {% csrf_token %}<button class="button btn-sm product-delete-button" type="submit">Eliminar</button>
           </form>
           {% endif %}

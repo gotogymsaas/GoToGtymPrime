@@ -820,3 +820,46 @@ msgstr ""
 "Empieza por la colección o profundiza en el Journal: ciencia textil, "
 "tecnología aplicada al movimiento y todo lo que hay detrás de cada prenda, "
 "con sus referencias."
+
+# Catalogo: ortografia de textos guardados en la base
+msgid "UNICA"
+msgstr "Única"
+
+msgid "UNICO"
+msgstr "Único"
+
+msgid "Chaqueta naranja con grafeno, para caballero, talla unica. Cierre de cremallera. Hecha en licra."
+msgstr "Chaqueta naranja con grafeno, para caballero, talla única. Cierre de cremallera. Hecha en licra."
+
+msgid "Chaqueta de color gris con negro, con cierre de cremallera, mas leggins gris con franja negra. Hecho en Microfibra. Para dama. Tallas S, M y L."
+msgstr "Chaqueta de color gris con negro, con cierre de cremallera, más leggins gris con franja negra. Hecho en Microfibra. Para dama. Tallas S, M y L."
+
+msgid "Conjunto de chaqueta ombliguera manga larga con leggins, color gris azulado con franja negra. Para dama, hecho en Mirofibra. Tallas S, M y L"
+msgstr "Conjunto de chaqueta ombliguera manga larga con leggins, color gris azulado con franja negra. Para dama, hecho en Microfibra. Tallas S, M y L"
+
+msgid "Camiseta blanca con estampado geometrico para caballero"
+msgstr "Camiseta blanca con estampado geométrico para caballero"
+
+msgid "Camiseta blanca con estampado geometrico, para caballero. Manga corta, cuello alto, cierre de cremallera frontal y paneles laterales negros. Tallas S, M y L."
+msgstr "Camiseta blanca con estampado geométrico, para caballero. Manga corta, cuello alto, cierre de cremallera frontal y paneles laterales negros. Tallas S, M y L."
+
+msgid "Camiseta blanca con estampado geometrico para caballero - con modelo"
+msgstr "Camiseta blanca con estampado geométrico para caballero - con modelo"
+
+msgid "Top ombliguero naranja con estampado geometrico para dama"
+msgstr "Top ombliguero naranja con estampado geométrico para dama"
+
+msgid "Top ombliguero de manga larga con estampado geometrico naranja, cuello redondo y banda negra en la basta. Para dama. Tallas S, M y L."
+msgstr "Top ombliguero de manga larga con estampado geométrico naranja, cuello redondo y banda negra en la basta. Para dama. Tallas S, M y L."
+
+msgid "Top ombliguero naranja con estampado geometrico para dama - vista de espalda"
+msgstr "Top ombliguero naranja con estampado geométrico para dama - vista de espalda"
+
+msgid "Conjunto de chaqueta de cuello alto con paneles laterales azules, mas mallas negras con franjas azules en diagonal. Para caballero. Tallas S, M y L."
+msgstr "Conjunto de chaqueta de cuello alto con paneles laterales azules, más mallas negras con franjas azules en diagonal. Para caballero. Tallas S, M y L."
+
+msgid "Blazer negro para dama con solapa, cierre de un boton y bolsillos laterales. Manga larga con botones en el puno. Tallas S, M y L."
+msgstr "Blazer negro para dama con solapa, cierre de un botón y bolsillos laterales. Manga larga con botones en el puño. Tallas S, M y L."
+
+msgid "Conjunto negro para caballero: chaqueta con cuello mao, cierre de botones, bolsillos y hombreras, mas pantalon negro. Tallas S, M y L."
+msgstr "Conjunto negro para caballero: chaqueta con cuello mao, cierre de botones, bolsillos y hombreras, más pantalón negro. Tallas S, M y L."

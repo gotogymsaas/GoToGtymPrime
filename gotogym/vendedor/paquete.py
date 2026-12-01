@@ -39,7 +39,7 @@ MAX_LARGO_FILTRO = 100
 
 def idioma_del_visitante():
     """`en` si el sitio esta en ingles; cualquier otro idioma se atiende en
-    espanol (el portugues es parcial y no tiene selector)."""
+    espanol."""
     return 'en' if (get_language() or 'es').startswith('en') else 'es'
 
 

@@ -19,6 +19,14 @@ register = template.Library()
 PREFIJO_EDITORIAL = 'media/products/Imagenes Home'
 
 
+def _srcset(registro, extension):
+    nombre_derivado = registro['nombre']
+    return ', '.join(
+        f'{static(f"derivados/{nombre_derivado}-{a}.{extension}")} {a}w'
+        for a in registro['formatos'].get(extension) or []
+    )
+
+
 def _construir(clave, respaldo, alt, sizes, clase, prioridad, cargar):
     registro = entrada(clave)
     fuentes = []
@@ -26,16 +34,10 @@ def _construir(clave, respaldo, alt, sizes, clase, prioridad, cargar):
 
     if registro:
         ancho, alto = registro.get('ancho'), registro.get('alto')
-        nombre_derivado = registro['nombre']
         for extension, _formato_pil, tipo in FORMATOS:
-            anchos = registro['formatos'].get(extension) or []
-            if not anchos:
-                continue
-            srcset = ', '.join(
-                f'{static(f"derivados/{nombre_derivado}-{a}.{extension}")} {a}w'
-                for a in anchos
-            )
-            fuentes.append({'tipo': tipo, 'srcset': srcset})
+            srcset = _srcset(registro, extension)
+            if srcset:
+                fuentes.append({'tipo': tipo, 'srcset': srcset})
 
     return {
         'fuentes': fuentes,
@@ -65,17 +67,20 @@ def _clave_y_respaldo_producto(nombre):
     en tiempo de build.
 
     Por eso el respaldo no puede asumir siempre static/product_media/: si
-    hay manifiesto se usa el derivado (imagen del catalogo original,
-    optimizada); si no hay manifiesto se sirve el archivo real desde su
-    storage (MEDIA_URL), que es donde efectivamente vive. Usado tanto por
+    la foto esta empaquetada se usa ese estatico; si no, se sirve el archivo
+    real desde su storage (MEDIA_URL), que es donde efectivamente vive. En
+    ambos casos la clave devuelta permite buscar derivados. Usado tanto por
     `imagen_producto` (la tarjeta de catalogo) como por `url_imagen_producto`
     (la galeria de la ficha de producto), para no repetir esta decision en
     dos lugares.
     """
     nombre_normalizado = str(nombre).replace('\\', '/')
     clave = f'product_media/{nombre_normalizado}'
-    respaldo = static(f'product_media/{nombre}') if entrada(clave) else default_storage.url(nombre_normalizado)
-    return clave, respaldo
+    if entrada(clave):
+        return clave, static(f'product_media/{nombre}')
+    # Foto de MEDIA_ROOT: tiene derivados si ya estaba en el repositorio al
+    # generarlos.
+    return f'media/{nombre_normalizado}', default_storage.url(nombre_normalizado)
 
 
 @register.simple_tag
@@ -116,22 +121,16 @@ def imagen_editorial(archivo, alt='', sizes='100vw', clase='', prioridad=False, 
 
 
 @register.simple_tag
-def precarga_editorial(archivo, media='', ancho=1280, extension='avif'):
-    """URL del derivado concreto que conviene precargar para el LCP.
+def precarga_editorial(archivo, extension='avif'):
+    """`imagesrcset` para precargar la imagen del LCP: el mismo del <source>,
+    de modo que el navegador precargue justo el ancho que luego va a usar.
 
     Devuelve cadena vacia si no hay derivado, para que la plantilla no
     emita un <link rel=preload> hacia un archivo inexistente (que seria
     una descarga desperdiciada y un aviso en consola).
     """
     registro = entrada(f'{PREFIJO_EDITORIAL}/{archivo}')
-    if not registro:
-        return ''
-    anchos = registro['formatos'].get(extension) or []
-    if not anchos:
-        return ''
-    elegido = min(anchos, key=lambda a: abs(a - ancho))
-    nombre_derivado = registro['nombre']
-    return static(f'derivados/{nombre_derivado}-{elegido}.{extension}')
+    return _srcset(registro, extension) if registro else ''
 
 
 @register.inclusion_tag('partials/_picture.html')

@@ -60,6 +60,9 @@ ADMIN_PERM_SPECS = [
     ('afiliados', 'change_recursomarca'),
     ('afiliados', 'delete_recursomarca'),
     ('payments', 'add_refund'),
+    ('atencion', 'view_suscripcionboletin'),
+    ('atencion', 'change_suscripcionboletin'),
+    ('atencion', 'delete_suscripcionboletin'),
 ]
 
 ADMIN_PERM_CODENAMES = [f'{app_label}.{codename}' for app_label, codename in ADMIN_PERM_SPECS]

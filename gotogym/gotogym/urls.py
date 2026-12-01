@@ -14,14 +14,17 @@ Including another URLconf
     1. Import the include() function: from django.urls import URLPattern, URLResolver, include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+import mimetypes
+
 from accounts import identity_status
+from atencion import views as atencion_views
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.shortcuts import redirect
-from django.urls import URLPattern, URLResolver, include, path
+from django.urls import URLPattern, URLResolver, include, path, re_path
 from django.views.generic import RedirectView
 from django.views.i18n import set_language
 from django.views.static import serve
@@ -35,6 +38,12 @@ from .sitemaps import SITEMAPS
 # uno igual), asi que un dia de cache publica es seguro. Un archivo que se
 # reemplaza conservando su nombre tarda hasta ese tiempo en verse.
 CACHE_MEDIA_SEGUNDOS = 86400
+
+# La imagen del servidor no conoce estos tipos y los entregaba como
+# `application/octet-stream`, que los buscadores y las vistas previas al
+# compartir no reconocen como foto.
+mimetypes.add_type('image/webp', '.webp')
+mimetypes.add_type('image/avif', '.avif')
 
 
 def servir_media(request, path, document_root):
@@ -56,6 +65,9 @@ urlpatterns: list[URLPattern | URLResolver] = [
     # Fuera de i18n_patterns: el navegador manda el reporte a la ruta exacta de
     # la politica, sin prefijo de idioma.
     path('csp-reporte/', csp.reporte, name='csp_reporte'),
+    # El sitio ya no tiene portugues: los enlaces guardados van a la misma
+    # pagina en espanol.
+    re_path(r'^pt(?:/(?P<resto>.*))?$', views.ruta_en_portugues_retirada),
     path('products/products/', RedirectView.as_view(pattern_name='tienda:producto_list', permanent=False), name='legacy_products_products'),
     # Fuera de i18n_patterns a proposito: un webhook real no antepone un
     # prefijo de idioma a la URL.
@@ -74,6 +86,7 @@ urlpatterns += i18n_patterns(
     path('products/products/', RedirectView.as_view(pattern_name='tienda:producto_list', permanent=False), name='legacy_products_products_i18n'),
     path('acerca-de/', views.acerca_de, name='acerca_de'),
     path('contacto/', views.contacto, name='contacto'),
+    path('boletin/', atencion_views.suscribir_boletin, name='boletin_suscribir'),
     path('politicas-privacidad-usuario/', views.politicas_privacidad_usuario, name='politicas_privacidad_usuario'),
     path('politica-privacidad/', views.politica_privacidad, name='politica_privacidad'),
     path('terminos/', views.terminos, name='terminos'),

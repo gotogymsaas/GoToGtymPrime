@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -58,19 +59,37 @@ def _catalog_queryset():
     )
 
 
+# Lo que llega por la direccion puede ser cualquier cosa: un valor que la base
+# de datos no sabe leer se ignora en vez de romper la pagina. El precio admite
+# hasta 9 enteros y 2 decimales, muy por encima de cualquier prenda.
+_PRECIO_VALIDO = re.compile(r'[0-9]{1,9}(\.[0-9]{1,2})?')
+_ID_VALIDO = re.compile(r'[0-9]{1,12}')
+
+
+def _parametro(request, nombre):
+    """Texto de la consulta, sin espacios sobrantes ni caracteres nulos (que
+    PostgreSQL rechaza)."""
+    return request.GET.get(nombre, '').replace('\x00', '').strip()
+
+
+def _parametro_con_formato(request, nombre, formato):
+    valor = _parametro(request, nombre)
+    return valor if formato.fullmatch(valor) else ''
+
+
 def producto_list(request):
     productos = _catalog_queryset()
 
-    filtro = request.GET.get('filtro', '').strip()
-    linea_elegida = request.GET.get('linea', '').strip()
+    filtro = _parametro(request, 'filtro')
+    linea_elegida = _parametro(request, 'linea')
     if linea_elegida not in LINEAS_DEL_FILTRO:
         linea_elegida = ''
-    categoria_id = request.GET.get('categoria', '').strip()
-    talla = request.GET.get('talla', '').strip()
-    color = request.GET.get('color', '').strip()
-    precio_min = request.GET.get('precio_min', '').strip()
-    precio_max = request.GET.get('precio_max', '').strip()
-    orden = request.GET.get('orden', '').strip()
+    categoria_id = _parametro_con_formato(request, 'categoria', _ID_VALIDO)
+    talla = _parametro(request, 'talla')
+    color = _parametro(request, 'color')
+    precio_min = _parametro_con_formato(request, 'precio_min', _PRECIO_VALIDO)
+    precio_max = _parametro_con_formato(request, 'precio_max', _PRECIO_VALIDO)
+    orden = _parametro(request, 'orden')
 
     if filtro:
         productos = productos.filter(name__icontains=filtro)
@@ -141,9 +160,14 @@ def producto_list(request):
         'total_resultados': paginator.count,
         'favoritos_ids': ids_favoritos(request.user),
     }
+    # Una pagina de la lista sin filtros es contenido propio y se declara asi;
+    # con filtros u otro orden, la canonica sigue siendo la lista completa.
+    pagina_canonica = page_obj.number if not (filtros_activos or orden) else 1
+    context['pagina_canonica'] = pagina_canonica
     context.update(contexto_seo(
         gettext('Tienda GoToGym: ropa deportiva'),
         gettext('Explora la colección de ropa deportiva GoToGym con tecnología textil: tallas, colores y precios.'),
+        alternativas=pagina_canonica == 1,
     ))
     return render(request, 'tienda/producto_list.html', context)
 
@@ -233,8 +257,8 @@ def producto_variante(request, pk):
     variante = get_object_or_404(
         ProductVariant.objects.select_related('inventory'),
         product=producto,
-        size=request.GET.get('size', ''),
-        color=request.GET.get('color', ''),
+        size=_parametro(request, 'size'),
+        color=_parametro(request, 'color'),
         is_active=True,
     )
     stock = variant_stock(variante)
@@ -354,5 +378,5 @@ def _seo_de_producto(request, producto, variantes, context):
     descripcion = gettext(producto.description) if producto.description else gettext('%(nombre)s, de la colección GoToGym.') % {'nombre': nombre}
     return contexto_seo(
         f'{nombre} | GoToGym', descripcion, tipo='product', imagen=imagenes[0] if imagenes else None,
-        datos=datos,
+        datos=datos, alternativas=True,
     )

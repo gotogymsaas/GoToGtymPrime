@@ -5044,3 +5044,113 @@ msgstr "Gift card applied."
 # Tarjetas de regalo
 msgid "Ver tarjetas de regalo"
 msgstr "See gift cards"
+
+# Boletin del pie y barra de compra de la ficha
+msgid "Autorizo a GoToGym a enviarme novedades y comunicaciones comerciales a este correo."
+msgstr "I authorize GoToGym to send news and commercial communications to this email address."
+
+msgid "Listo: te enviaremos las novedades de GoToGym."
+msgstr "Done: we will send you GoToGym news."
+
+msgid "Escribe un correo válido para suscribirte."
+msgstr "Enter a valid email address to subscribe."
+
+msgid "Marca la casilla de autorización para suscribirte."
+msgstr "Check the authorization box to subscribe."
+
+msgid "Elegir talla y añadir"
+msgstr "Choose a size and add"
+
+msgid "Elegir opción y añadir"
+msgstr "Choose an option and add"
+
+msgid "suscripción al boletín"
+msgstr "newsletter subscription"
+
+msgid "suscripciones al boletín"
+msgstr "newsletter subscriptions"
+
+# Catalogo publicado: prendas nuevas y textos de las fotos
+msgid "Top ombliguero gris con panel negro para dama - con modelo"
+msgstr "Women's gray cropped top with black panel - on model"
+
+msgid "Camiseta blanca con estampado geometrico para caballero - con modelo"
+msgstr "Men's white geometric print T-shirt - on model"
+
+msgid "Chaqueta gris con cremallera para caballero - vista de espalda"
+msgstr "Men's gray zip jacket - back view"
+
+msgid "Chaqueta gris con cremallera para caballero - vista lateral"
+msgstr "Men's gray zip jacket - side view"
+
+msgid "Chaqueta blanca con estampado hexagonal para caballero - vista de espalda"
+msgstr "Men's white jacket with hexagon print - back view"
+
+msgid "Chaqueta blanca con estampado hexagonal para caballero - vista lateral"
+msgstr "Men's white jacket with hexagon print - side view"
+
+msgid "Chaqueta negra con paneles hexagonales para caballero - vista lateral"
+msgstr "Men's black jacket with hexagon panels - side view"
+
+msgid "Chaqueta negra con mangas grises para dama - con modelo"
+msgstr "Women's black jacket with gray sleeves - on model"
+
+msgid "Top ombliguero naranja con estampado geometrico para dama - vista de espalda"
+msgstr "Women's orange geometric print cropped top - back view"
+
+msgid "Top ombliguero blanco con estampado hexagonal para dama - vista de espalda"
+msgstr "Women's white hexagon print cropped top - back view"
+
+msgid "Conjunto para caballero en negro con azul - vista de espalda"
+msgstr "Men's black and blue set - back view"
+
+msgid "Blazer negro para dama - vista de espalda"
+msgstr "Black blazer for women - back view"
+
+msgid "Blazer negro para dama - vista lateral"
+msgstr "Black blazer for women - side view"
+
+msgid "Conjunto negro con cuello mao para caballero - vista de espalda"
+msgstr "Men's black Mao-collar set - back view"
+
+msgid "Conjunto negro con cuello mao para caballero - vista lateral"
+msgstr "Men's black Mao-collar set - side view"
+
+msgid "Camiseta lila con textura hexagonal para caballero"
+msgstr "Men's lilac T-shirt with hexagonal texture"
+
+msgid "Camiseta lila de manga corta para caballero, con textura hexagonal tono sobre tono en todo el tejido. Cuello redondo con ribete fino y ajuste regular que marca hombros y brazos sin apretar. Pensada para entrenar y para el día a día: combina con pantalón o licra negra. Tallas S, M y L."
+msgstr "Men's short-sleeve lilac T-shirt with a tone-on-tone hexagonal texture across the whole fabric. Round neck with a fine trim and a regular fit that defines shoulders and arms without squeezing. Made for training and everyday wear: pair it with trousers or black tights. Sizes S, M and L."
+
+msgid "Camiseta lila con textura hexagonal para caballero - con modelo"
+msgstr "Men's lilac T-shirt with hexagonal texture - on model"
+
+msgid "Camiseta lila con textura hexagonal para caballero - vista lateral"
+msgstr "Men's lilac T-shirt with hexagonal texture - side view"
+
+msgid "Conjunto enterizo negro con blazer satinado para dama"
+msgstr "Women's black one-piece set with satin blazer"
+
+msgid "Conjunto negro para dama: enterizo largo ajustado con escote en V, copas con costura bajo el busto, tiras delgadas en los hombros y detalle de franjas en el centro del escote, más blazer largo con solapa y ribetes satinados, forro brillante, bolsillos con vivo y tres botones en el puño. El enterizo se usa solo para entrenar y, con el blazer encima, pasa del gimnasio a una salida. Tallas S, M y L."
+msgstr "Women's black set: long fitted one-piece with a V neckline, underbust-seamed cups, thin shoulder straps and stripe detail at the center of the neckline, plus a long blazer with lapels and satin trim, glossy lining, welt pockets and three buttons at the cuff. Wear the one-piece on its own to train and, with the blazer over it, go from the gym to an evening out. Sizes S, M and L."
+
+msgid "Conjunto enterizo negro con blazer satinado para dama - con modelo"
+msgstr "Women's black one-piece set with satin blazer - on model"
+
+msgid "Conjunto enterizo negro con blazer satinado para dama - detalle del forro del blazer"
+msgstr "Women's black one-piece set with satin blazer - blazer lining detail"
+
+msgid "Conjunto enterizo negro con blazer satinado para dama - vista lateral"
+msgstr "Women's black one-piece set with satin blazer - side view"
+
+msgid "Chaqueta gris oscuro con cremallera para caballero"
+msgstr "Men's dark gray zip jacket"
+
+msgid "Chaqueta gris oscuro jaspeado para caballero, con cierre de cremallera completo, cuello alto y manga larga raglán. Los paneles laterales negros estilizan la silueta y el ajuste cercano al cuerpo acompaña el movimiento. Para entrenar con frío, salir a correr o usar como capa ligera en el día a día. Tallas S, M y L."
+msgstr "Men's heathered dark gray jacket with a full-length zipper, high neck and long raglan sleeves. The black side panels streamline the silhouette and the close fit follows your movement. For training in the cold, going for a run or as a light everyday layer. Sizes S, M and L."
+
+msgid "Chaqueta gris oscuro con cremallera para caballero - con modelo"
+msgstr "Men's dark gray zip jacket - on model"
+
+msgid "Chaqueta gris oscuro con cremallera para caballero - vista lateral"
+msgstr "Men's dark gray zip jacket - side view"

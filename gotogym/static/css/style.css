@@ -223,6 +223,12 @@ picture source {
   display: none;
 }
 
+/* El <picture> no ocupa caja propia: la foto se mide contra la diapositiva. */
+.pdp-gallery__slide picture,
+.pdp-gallery__thumb picture {
+  display: contents;
+}
+
 .pdp-gallery__slide img {
   width: 100%;
   height: 100%;
@@ -826,9 +832,10 @@ picture source {
   gap: 2px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
-  background: rgba(13, 13, 15, 0.96);
+  /* Opaco: dentro de la cabecera, que ya desenfoca, un segundo desenfoque no
+     actua sobre la pagina y el texto de detras se mezclaba con las opciones. */
+  background: #0d0d0f;
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px);
 }
 
 .gtg-mobile-menu a,
@@ -975,14 +982,14 @@ picture source {
   gap: var(--space-2);
 }
 
-.gtg-footer-newsletter input,
+.gtg-footer-newsletter input[type="email"],
 .gtg-footer-newsletter button {
   height: 44px;
   border: 0;
   border-radius: var(--radius-sm);
 }
 
-.gtg-footer-newsletter input {
+.gtg-footer-newsletter input[type="email"] {
   background: #151518;
   color: var(--color-text-primary);
   padding: 0 var(--space-4);
@@ -1001,6 +1008,39 @@ picture source {
 
 .gtg-footer-newsletter button:hover {
   background: var(--color-accent);
+}
+
+.gtg-footer-newsletter__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: min(100%, 420px);
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--color-text-muted);
+}
+
+.gtg-footer-newsletter__consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.gtg-footer-newsletter .gtg-footer-newsletter__consent label {
+  font-size: inherit;
+  color: inherit;
+}
+
+.gtg-footer-newsletter__consent a {
+  display: block;
+  width: fit-content;
+  padding-block: 4px;
+  color: var(--color-text-primary);
+  text-decoration: underline;
 }
 
 .gtg-socials {

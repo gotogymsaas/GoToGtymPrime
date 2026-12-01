@@ -32,6 +32,7 @@
       {% if perms.orders.view_order %}<a class="panel-nav__link" href="{% url 'admin_gift_cards' %}">{% include "administracion/_nav_icon.html" with name="tarjetas" %}<span>Tarjetas de regalo</span></a>{% endif %}
       <a class="panel-nav__link" href="{% url 'admin_orders' %}">{% include "administracion/_nav_icon.html" with name="pedidos" %}<span>Pedidos y pagos</span></a>
       <a class="panel-nav__link" href="{% url 'admin_atencion' %}">{% include "administracion/_nav_icon.html" with name="atencion" %}<span>Atención al cliente</span></a>
+      {% if perms.atencion.view_suscripcionboletin %}<a class="panel-nav__link" href="{% url 'admin_boletin' %}">{% include "administracion/_nav_icon.html" with name="boletin" %}<span>Boletín</span></a>{% endif %}
       <a class="panel-nav__link" href="{% url 'admin_afiliados' %}">{% include "administracion/_nav_icon.html" with name="afiliados" %}<span>Afiliados</span></a>
       <a class="panel-nav__link" href="{% url 'admin_catalogs' %}">{% include "administracion/_nav_icon.html" with name="catalogos" %}<span>Catálogos y etiquetas</span></a>
       <a class="panel-nav__link" href="{% url 'admin_users' %}">{% include "administracion/_nav_icon.html" with name="usuarios" %}<span>Usuarios y roles</span></a>
@@ -158,12 +159,13 @@
               <img class="warning-icon" src="{% static 'administracion/warning-icon.png' %}" alt="Advertencia" width="21" height="21">
             {% endif %}
             <span>{{ message }}</span>
-            <button type="button" class="message-close" onclick="this.closest('.message').remove()">Cerrar</button>
+            <button type="button" class="message-close" data-quitar=".message">Cerrar</button>
           </div>
         {% endfor %}
       </div>
     {% endif %}
   </main>
+  <script src="{% static 'js/acciones.js' %}" defer></script>
   <script nonce="{{ csp_nonce }}">
     // En celular el menu lateral queda cerrado y se abre con el boton; sin
     // JavaScript se queda visible, como en escritorio.

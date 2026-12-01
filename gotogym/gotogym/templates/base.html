@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n idiomas %}
 {% load static %}
 {% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
@@ -15,7 +15,12 @@
   <meta property="og:description" content="{{ seo_description|default:"GoToGym: ropa deportiva con tecnología textil, diseño y bienestar." }}">
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <meta property="og:image" content="{% if seo_image %}{{ seo_image }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero_gotogym_opt.webp' %}{% endif %}">
-  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'en' %}en_US{% elif LANGUAGE_CODE == 'pt' %}pt_BR{% else %}es_CO{% endif %}">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'en' %}en_US{% else %}es_CO{% endif %}">
+  {% if seo_alternativas %}
+  <link rel="alternate" hreflang="es" href="{{ request.scheme }}://{{ request.get_host }}{% ruta_en_idioma 'es' %}">
+  <link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% ruta_en_idioma 'en' %}">
+  <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% ruta_en_idioma 'es' %}">
+  {% endif %}
   <meta name="twitter:card" content="summary_large_image">
   {% if seo_json_ld %}<script type="application/ld+json">{{ seo_json_ld }}</script>{% endif %}
   <title>{% block title %}GoToGym{% endblock %}</title>
@@ -28,7 +33,7 @@
   hay: al editar style.css o tokens.css hay que subirlo o el navegador
   seguira sirviendo la copia vieja.
   {% endcomment %}
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261113-avisos">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261130-pie">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20260922-editorial">
   <link rel="stylesheet" href="{% static 'css/cookie_banner.css' %}?v=20261017-responsive">
   {% if vendedor_visible %}<link rel="stylesheet" href="{% static 'css/vendedor.css' %}?v=20261110-coach-shop">{% endif %}
@@ -244,33 +249,24 @@
         <img src="{% static 'images/Logo_GoToGym_Blanco.png' %}" alt="GoToGym" class="gtg-footer-brand__mark">
         <span>GoToGym</span>
       </div>
-      <form class="gtg-footer-newsletter" method="post" action="{% url 'contacto' %}">
+      <form class="gtg-footer-newsletter" method="post" action="{% url 'boletin_suscribir' %}">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <label for="footer-newsletter-email">{% trans "Mantenerme informado" %}</label>
         <div>
-          <input id="footer-newsletter-email" name="email" type="email" placeholder="{% trans 'Ingresa tu email' %}">
+          <input id="footer-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="{% trans 'Ingresa tu email' %}">
           <button type="submit">{% trans "Suscribirme" %}</button>
         </div>
+        <p class="gtg-footer-newsletter__consent">
+          <input id="footer-newsletter-acepta" name="acepta" type="checkbox" required>
+          <span>
+            <label for="footer-newsletter-acepta">{% trans "Autorizo a GoToGym a enviarme novedades y comunicaciones comerciales a este correo." %}</label>
+            <a href="{% url 'politica_tratamiento_datos' %}">{% trans "Cómo tratamos tus datos" %}</a>
+          </span>
+        </p>
       </form>
       <div class="gtg-socials" aria-label="{% trans 'Redes sociales' %}">
-          <a href="https://www.facebook.com/Gotogym.Sportwear" target="_blank" rel="noopener noreferrer" aria-label="Facebook GoToGym">
-            {% include "partials/_social_icon.html" with network="facebook" %}
-          </a>
-          <a href="https://www.instagram.com/gotogym.sportwear" target="_blank" rel="noopener noreferrer" aria-label="Instagram GoToGym">
-            {% include "partials/_social_icon.html" with network="instagram" %}
-          </a>
-          <a href="https://www.tiktok.com/@gotogym.sportwear" target="_blank" rel="noopener noreferrer" aria-label="TikTok GoToGym">
-            {% include "partials/_social_icon.html" with network="tiktok" %}
-          </a>
-          <a href="https://youtube.com/gotogym.sportwear" target="_blank" rel="noopener noreferrer" aria-label="YouTube GoToGym">
-            {% include "partials/_social_icon.html" with network="youtube" %}
-          </a>
-          <a href="https://x.com/gotogym.sportwear" target="_blank" rel="noopener noreferrer" aria-label="X GoToGym">
-            {% include "partials/_social_icon.html" with network="x" %}
-          </a>
-          <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            {% include "partials/_social_icon.html" with network="whatsapp" %}
-          </a>
+        {% include "partials/_redes_sociales.html" %}
       </div>
     </div>
 
@@ -293,6 +289,7 @@
   viaja aqui porque sendBeacon no puede fijar cabeceras propias.
   {% endcomment %}
   <script id="gtg-analytics-config" type="application/json">{"endpoint": "{% url 'analitica:registrar_eventos' %}", "csrf": "{{ csrf_token }}"}</script>
+  <script src="{% static 'js/acciones.js' %}" defer></script>
   <script src="{% static 'js/commerce_header.js' %}" defer></script>
   <script src="{% static 'js/avisos.js' %}?v=20261113" defer></script>
   <script src="{% static 'js/cookies.js' %}?v=20261015-compacto" defer></script>

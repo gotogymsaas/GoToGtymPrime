@@ -1,0 +1,52 @@
+{% extends "administracion/base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Correos autorizados desde el pie de la tienda</p>
+    <h1>Boletín</h1>
+  </div>
+  <span class="badge badge-gold">{{ activas }} activa{{ activas|pluralize }}</span>
+  <a class="ghost btn-sm" href="{% url 'admin_boletin_export' %}">Exportar activas (CSV)</a>
+</section>
+<div class="filter-tabs">
+  <a href="?q={{ query|urlencode }}" class="{% if estado == 'activas' %}active{% endif %}">Activas</a>
+  <a href="?q={{ query|urlencode }}&estado=bajas" class="{% if estado == 'bajas' %}active{% endif %}">Bajas</a>
+</div>
+<form class="search" method="get">
+  <input type="hidden" name="estado" value="{{ estado }}">
+  <input name="q" value="{{ query }}" placeholder="Buscar por correo" aria-label="Buscar por correo">
+  <button type="submit">Buscar</button>
+</form>
+<div class="panel">
+  <table>
+    <thead><tr><th>Correo</th><th>Autorizado</th><th>Idioma</th>{% if estado == 'bajas' %}<th>Baja</th>{% endif %}<th><span class="sr-only">Acciones</span></th></tr></thead>
+    <tbody>
+      {% for suscripcion in page_obj %}
+      <tr>
+        <td><strong>{{ suscripcion.email }}</strong></td>
+        <td><small>{{ suscripcion.aceptada_en|date:"d/m/Y H:i" }}</small></td>
+        <td>{{ suscripcion.idioma|upper }}</td>
+        {% if estado == 'bajas' %}<td><small>{{ suscripcion.baja_en|date:"d/m/Y H:i" }}</small></td>{% endif %}
+        <td class="actions">
+          {% if suscripcion.activa and perms.atencion.change_suscripcionboletin %}
+          <form method="post" action="{% url 'admin_boletin_baja' suscripcion.pk %}" data-confirmar="¿Dar de baja a {{ suscripcion.email }}?">
+            {% csrf_token %}
+            <button type="submit" class="ghost btn-sm">Dar de baja</button>
+          </form>
+          {% endif %}
+          {% if perms.atencion.delete_suscripcionboletin %}
+          <form method="post" action="{% url 'admin_boletin_eliminar' suscripcion.pk %}" data-confirmar="¿Eliminar definitivamente los datos de {{ suscripcion.email }}? Esta acción no se puede deshacer.">
+            {% csrf_token %}
+            <button type="submit" class="danger btn-sm">Eliminar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No hay suscripciones{% if query %} con ese correo{% endif %}.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "administracion/pagination.html" %}
+{% endblock %}

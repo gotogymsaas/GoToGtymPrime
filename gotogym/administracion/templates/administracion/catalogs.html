@@ -33,7 +33,7 @@
       <div class="list-row catalog-row">
         <span>{{ item.name }}</span>
         {% if perms.products.delete_productcategory %}
-        <form method="post" action="{% url 'admin_category_delete' item.pk %}" onsubmit="return confirm('¿Eliminar la categoría {{ item.name|escapejs }}? Esta acción no se puede deshacer.');">
+        <form method="post" action="{% url 'admin_category_delete' item.pk %}" data-confirmar="¿Eliminar la categoría {{ item.name }}? Esta acción no se puede deshacer.">
           {% csrf_token %}
           <button class="button btn-sm catalog-delete-button" type="submit">Eliminar</button>
         </form>
@@ -49,7 +49,7 @@
       <div class="list-row catalog-row">
         <span>{{ item.name }}</span>
         {% if perms.products.delete_brand %}
-        <form method="post" action="{% url 'admin_brand_delete' item.pk %}" onsubmit="return confirm('¿Eliminar la marca {{ item.name|escapejs }}? Esta acción no se puede deshacer.');">
+        <form method="post" action="{% url 'admin_brand_delete' item.pk %}" data-confirmar="¿Eliminar la marca {{ item.name }}? Esta acción no se puede deshacer.">
           {% csrf_token %}
           <button class="button btn-sm catalog-delete-button" type="submit">Eliminar</button>
         </form>
@@ -82,7 +82,7 @@
           </form>
           {% endif %}
           {% if perms.products.delete_producttag %}
-          <form method="post" action="{% url 'admin_tag_delete' item.pk %}" onsubmit="return confirm('¿Eliminar la etiqueta {{ item.name|escapejs }}?');">
+          <form method="post" action="{% url 'admin_tag_delete' item.pk %}" data-confirmar="¿Eliminar la etiqueta {{ item.name }}?">
             {% csrf_token %}
             <button class="button btn-sm catalog-delete-button" type="submit">Eliminar</button>
           </form>

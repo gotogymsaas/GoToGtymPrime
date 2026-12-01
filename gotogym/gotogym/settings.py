@@ -82,6 +82,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    # Despues de WhiteNoise, que ya entrega los estaticos comprimidos.
+    'gotogym.middleware.CompresionDeTextoMiddleware',
     'gotogym.middleware.CSPMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'gotogym.middleware.DefaultLanguageMiddleware',
@@ -185,7 +187,6 @@ from django.utils.translation import gettext_lazy as _  # noqa: E402
 LANGUAGES = [
     ('es', _('Español')),
     ('en', _('English')),
-    ('pt', _('Português')),
 ]
 
 LANGUAGE_CODE = 'es'
@@ -240,11 +241,11 @@ SECURE_REDIRECT_EXEMPT = [r'^healthz$', r'^crm/healthz$']
 SESSION_COOKIE_SECURE = _as_bool(os.environ.get('SESSION_COOKIE_SECURE'), PRODUCCION)
 CSRF_COOKIE_SECURE = _as_bool(os.environ.get('CSRF_COOKIE_SECURE'), PRODUCCION)
 # HSTS le ordena al navegador no volver a usar HTTP con este dominio. Es
-# dificil de deshacer, asi que en produccion arranca en la primera etapa (una
-# hora) y se sube por variable, etapa a etapa, comprobando que todo el sitio
-# funciona por HTTPS (ver environments/azure/.env.release.example). Fuera de
-# produccion esta apagado.
-SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '3600' if PRODUCCION else '0'))
+# dificil de deshacer, asi que se sube etapa a etapa comprobando que todo el
+# sitio funciona por HTTPS (ver environments/azure/.env.release.example). En
+# produccion esta en la segunda etapa (una semana); la variable permite volver
+# atras o subir a un ano. Fuera de produccion esta apagado.
+SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '604800' if PRODUCCION else '0'))
 SECURE_HSTS_INCLUDE_SUBDOMAINS = _as_bool(os.environ.get('SECURE_HSTS_INCLUDE_SUBDOMAINS'), False)
 SECURE_HSTS_PRELOAD = _as_bool(os.environ.get('SECURE_HSTS_PRELOAD'), False)
 

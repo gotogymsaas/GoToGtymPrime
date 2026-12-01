@@ -90,10 +90,9 @@ class AcercaDeTraducidaTests(TestCase):
         # LocaleMiddleware deja activo el idioma de la ultima peticion en el hilo.
         translation.activate('es')
 
-    def test_se_sirve_en_ingles_y_portugues_sin_perder_citas_ni_referencias(self):
+    def test_se_sirve_en_ingles_sin_perder_citas_ni_referencias(self):
         esperado = {
             'en': ('About GoToGym', 'Graphene: one atom thick', 'View source', 'Four values that guide every decision.'),
-            'pt': ('Sobre a GoToGym', 'Grafeno: um átomo de espessura', 'Ver fonte', 'Quatro valores que guiam cada decisão.'),
         }
         for idioma, frases in esperado.items():
             html = self.client.get(f'/{idioma}/acerca-de/').content.decode()
@@ -106,4 +105,4 @@ class AcercaDeTraducidaTests(TestCase):
 
     def test_la_cifra_de_conductividad_usa_el_formato_de_cada_idioma(self):
         self.assertIn('4,840 – 5,300', self.client.get('/en/acerca-de/').content.decode())
-        self.assertIn('4.840 – 5.300', self.client.get('/pt/acerca-de/').content.decode())
+        self.assertIn('4.840 – 5.300', self.client.get('/es/acerca-de/').content.decode())

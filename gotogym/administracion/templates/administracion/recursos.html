@@ -24,7 +24,7 @@
         <td class="actions">
           {% if perms.afiliados.change_recursomarca %}<a class="ghost btn-sm" href="{% url 'admin_recurso_edit' recurso.pk %}">Editar</a>{% endif %}
           {% if perms.afiliados.delete_recursomarca %}
-          <form method="post" action="{% url 'admin_recurso_delete' recurso.pk %}" onsubmit="return confirm('¿Eliminar este recurso?');">
+          <form method="post" action="{% url 'admin_recurso_delete' recurso.pk %}" data-confirmar="¿Eliminar este recurso?">
             {% csrf_token %}
             <button class="button btn-sm product-delete-button" type="submit">Eliminar</button>
           </form>

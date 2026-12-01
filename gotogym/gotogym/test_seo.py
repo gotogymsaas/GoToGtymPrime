@@ -79,7 +79,8 @@ class RobotsYSitemapTests(TestCase):
         texto = respuesta.content.decode()
         self.assertIn('Disallow: /es/admin-panel/', texto)
         self.assertIn('Disallow: /en/carrito/', texto)
-        self.assertIn('Disallow: /pt/pedidos-tienda/', texto)
+        self.assertNotIn('/pt/', texto)
+        self.assertIn('Disallow: /en/pedidos-tienda/', texto)
         self.assertIn('Disallow: /api/', texto)
         self.assertIn('Sitemap: http://testserver/sitemap.xml', texto)
         self.assertNotIn('Disallow: /es/tienda/', texto)
@@ -98,12 +99,18 @@ class RobotsYSitemapTests(TestCase):
         xml = self.client.get('/sitemap.xml').content.decode()
         self.assertNotIn(f'/es/tienda/producto/{self.sin_variantes.pk}/</loc>', xml)
 
-    def test_sitemap_excluye_borradores_privado_politicas_y_otros_idiomas(self):
+    def test_sitemap_lista_en_ingles_lo_traducido_y_no_el_journal(self):
+        xml = self.client.get('/sitemap.xml').content.decode()
+        for ruta in ('/en/', '/en/tienda/', '/es/tarjetas-regalo/', f'/en/tienda/producto/{self.producto.pk}/'):
+            self.assertIn(f'http://testserver{ruta}</loc>', xml, ruta)
+        self.assertNotIn('/en/blog/', xml)
+        self.assertIn('hreflang="x-default"', xml)
+
+    def test_sitemap_excluye_borradores_privado_y_politicas(self):
         xml = self.client.get('/sitemap.xml').content.decode()
         self.assertNotIn(self.borrador.slug, xml)
         for excluido in ('/carrito/', '/pedidos-tienda/', '/accounts/', '/admin-panel/', '/politica-', '/terminos/'):
             self.assertNotIn(excluido, xml, excluido)
-        self.assertNotIn('/en/', xml)
         self.assertNotIn('/pt/', xml)
 
 
@@ -143,9 +150,17 @@ class MetadatosTests(TestCase):
         tipos = {d['@type'] for d in _json_ld(html)}
         self.assertEqual(tipos, {'Organization', 'WebSite'})
 
-    def test_la_canonica_no_incluye_filtros_ni_paginacion(self):
+    def test_la_canonica_no_incluye_filtros_ni_paginacion_filtrada(self):
         html = self._html(reverse('tienda:producto_list') + '?filtro=chaqueta&page=2')
         self.assertIn('<link rel="canonical" href="http://testserver/es/tienda/">', html)
+
+    def test_las_paginas_traducidas_declaran_sus_alternativas_sin_la_consulta(self):
+        html = self._html(reverse('tienda:producto_detail', args=[self.producto.pk]) + '?utm=x')
+        ruta = f'tienda/producto/{self.producto.pk}/'
+        self.assertIn(f'<link rel="alternate" hreflang="es" href="http://testserver/es/{ruta}">', html)
+        self.assertIn(f'<link rel="alternate" hreflang="en" href="http://testserver/en/{ruta}">', html)
+        self.assertIn(f'<link rel="alternate" hreflang="x-default" href="http://testserver/es/{ruta}">', html)
+        self.assertNotIn('hreflang', self._html(reverse('carrito:cart_detail')))
 
     def test_ficha_de_producto_con_datos_estructurados(self):
         html = self._html(reverse('tienda:producto_detail', args=[self.producto.pk]))

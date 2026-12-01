@@ -1,8 +1,28 @@
 import secrets
 
 from django.conf import settings
+from django.middleware.gzip import GZipMiddleware
 
 from .csp import politica
+
+_TIPOS_COMPRIMIBLES = ('text/', 'application/json', 'application/xml', 'application/javascript', 'image/svg+xml')
+
+
+class CompresionDeTextoMiddleware(GZipMiddleware):
+    """gzip solo para respuestas de texto armadas en memoria (paginas, JSON,
+    XML, CSV).
+
+    Las fotos de `/media/` y las descargas ya vienen comprimidas y salen en
+    streaming: volver a comprimirlas gasta CPU del servidor y no ahorra nada.
+    Django agrega bytes aleatorios a la cabecera gzip, que es su mitigacion
+    contra BREACH.
+    """
+
+    def process_response(self, request, response):
+        tipo = response.get('Content-Type', '').lower()
+        if response.streaming or not tipo.startswith(_TIPOS_COMPRIMIBLES):
+            return response
+        return super().process_response(request, response)
 
 
 class DefaultLanguageMiddleware:

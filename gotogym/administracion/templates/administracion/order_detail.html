@@ -128,7 +128,7 @@
     </tbody>
   </table>
   {% if puede_reembolsar and perms.payments.add_refund %}
-  <form method="post" action="{% url 'admin_order_refund' order.order_number %}" onsubmit="return confirm('¿Reembolsar el pago de este pedido?');">
+  <form method="post" action="{% url 'admin_order_refund' order.order_number %}" data-confirmar="¿Reembolsar el pago de este pedido?">
     {% csrf_token %}
     <button type="submit" class="button">Reembolsar pago</button>
   </form>

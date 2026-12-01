@@ -2,12 +2,12 @@
 {% load tienda_filters %}
 <form class="period-filter" method="get" aria-label="{% trans 'Filtrar pagos por año y mes' %}">
   <label>{% trans "Año" %}
-    <select name="anio" onchange="this.form.submit()">
+    <select name="anio" data-autoenviar>
       {% for a in anios %}<option value="{{ a }}"{% if a == anio %} selected{% endif %}>{{ a }}</option>{% endfor %}
     </select>
   </label>
   <label>{% trans "Mes" %}
-    <select name="mes" onchange="this.form.submit()">
+    <select name="mes" data-autoenviar>
       <option value=""{% if not mes %} selected{% endif %}>{% trans "Todos los meses" %}</option>
       {% for fila in meses %}<option value="{{ fila.mes.month }}"{% if fila.mes.month == mes %} selected{% endif %}>{{ fila.mes|date:"F"|capfirst }}</option>{% endfor %}
     </select>

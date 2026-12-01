@@ -42,7 +42,7 @@ Un monolito Django (`gotogym/`) que sirve la tienda, el blog, el panel administr
 
 ## Mapa de rutas
 
-Todas las rutas públicas llevan prefijo de idioma (`/es/`, `/en/`, `/pt/`); el español es el predeterminado.
+Todas las rutas públicas llevan prefijo de idioma (`/es/`, `/en/`); el español es el predeterminado y las antiguas `/pt/...` redirigen a `/es/...`.
 
 | Ruta | Quién entra | Qué es |
 |---|---|---|

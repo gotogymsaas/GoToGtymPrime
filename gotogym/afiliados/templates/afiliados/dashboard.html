@@ -64,7 +64,7 @@
       {% endif %}
       {% endif %}
       {% if not profile.baja_solicitada %}
-      <form method="post" action="{% url 'afiliado_quitar_suscripcion' %}" onsubmit="return confirm('Tu baja se hará efectiva 15 días después del aviso. Hasta entonces tu código sigue activo. ¿Continuar?');">
+      <form method="post" action="{% url 'afiliado_quitar_suscripcion' %}" data-confirmar="Tu baja se hará efectiva 15 días después del aviso. Hasta entonces tu código sigue activo. ¿Continuar?">
         {% csrf_token %}
         <button type="submit" class="danger btn-sm">{% trans "Solicitar baja" %}</button>
       </form>

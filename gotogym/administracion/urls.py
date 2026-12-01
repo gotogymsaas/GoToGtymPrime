@@ -1,6 +1,6 @@
 from django.urls import include, path
 
-from . import views, views_atencion
+from . import views, views_atencion, views_boletin
 
 urlpatterns = [
     path("", views.dashboard, name="admin_dashboard"),
@@ -8,6 +8,10 @@ urlpatterns = [
     path("atencion/", views_atencion.atencion_list, name="admin_atencion"),
     path("atencion/<int:pk>/", views_atencion.atencion_detail, name="admin_atencion_detail"),
     path("atencion/<int:pk>/estado/", views_atencion.atencion_update_estado, name="admin_atencion_estado"),
+    path("boletin/", views_boletin.boletin_list, name="admin_boletin"),
+    path("boletin/exportar.csv", views_boletin.boletin_export_csv, name="admin_boletin_export"),
+    path("boletin/<int:pk>/baja/", views_boletin.boletin_unsubscribe, name="admin_boletin_baja"),
+    path("boletin/<int:pk>/eliminar/", views_boletin.boletin_delete, name="admin_boletin_eliminar"),
     path("analitica/", views.analytics, name="admin_analytics"),
     path("analitica/exportar/pedidos.csv", views.export_orders_csv, name="admin_export_orders"),
     path("productos/", views.products_list, name="admin_products"),

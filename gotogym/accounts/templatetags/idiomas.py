@@ -17,6 +17,13 @@ def url_en_idioma(context, codigo):
     return translate_url(context['request'].get_full_path(), codigo)
 
 
+@register.simple_tag(takes_context=True)
+def ruta_en_idioma(context, codigo):
+    """Como `url_en_idioma`, pero sin la consulta: para los enlaces alternativos
+    entre idiomas, que apuntan a la direccion canonica."""
+    return translate_url(context['request'].path, codigo)
+
+
 @register.filter
 def traducir(valor):
     """Traduce un texto que viene de la base de datos (nombre, descripcion, categoria, color...).
