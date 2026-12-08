@@ -129,6 +129,12 @@ class RechazosTests(ProveedorSimulado):
     def test_sin_alta_nueva_no_se_crea_la_cuenta(self):
         self.assert_rechazado(self.entrar())
 
+    @override_settings(GOTOGYM_OIDC={**CONFIG, 'ALLOW_AUTO_CREATE': False})
+    def test_sin_cuenta_de_tienda_el_mensaje_dice_que_hacer(self):
+        respuesta = self.entrar()
+        pagina = self.client.get(respuesta['Location'])
+        self.assertContains(pagina, 'Todavia no tienes una cuenta en la tienda')
+
 
 @override_settings(GOTOGYM_OIDC=CONFIG, OIDC_HABILITADO=True, OIDC_GLOBAL=True)
 class CuentasExistentesTests(ProveedorSimulado):
