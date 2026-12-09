@@ -481,7 +481,14 @@ if SENTRY_DSN:
         # Las trazas cuestan segun el trafico y nadie las mira de continuo: se
         # suben por variable cuando se investiga algo.
         traces_sample_rate=float(os.environ.get('SENTRY_TRACES_SAMPLE_RATE', '0.05')),
-        send_default_pii=False,
+        # sentry-sdk 3 reemplaza send_default_pii por data_collection y por
+        # defecto recoge mas datos: se apagan identidad del usuario, cookies y
+        # cuerpos de peticion (cabeceras y query siguen con la denylist sensible).
+        data_collection={
+            'user_info': False,
+            'cookies': {'mode': 'off'},
+            'http_bodies': [],
+        },
     )
 
 # Registro de errores en un archivo de texto (ver gotogym/registro_errores.py).
