@@ -6,12 +6,14 @@ name: Dependabot automerge
 # (sin checks, un check fallido, un tipo de actualizacion que no se pudo
 # determinar) se dejan sin tocar para revision manual.
 #
-# Se usa `pull_request_target` porque el GITHUB_TOKEN de `pull_request` es de
-# solo lectura en los PR de Dependabot y no podria fusionar. Es seguro porque
-# este workflow NUNCA hace checkout ni ejecuta codigo del PR: solo lee sus
-# metadatos y llama a la API de GitHub.
+# Se usa `pull_request`: GitHub restringe por defecto `pull_request_target` en
+# repos publicos (desde 12/2026 el run fallaba al arrancar). En los PR de
+# Dependabot el GITHUB_TOKEN es de solo lectura por defecto, pero el bloque
+# `permissions` del job lo eleva a lo necesario para fusionar. El workflow
+# NUNCA hace checkout ni ejecuta codigo del PR: solo lee sus metadatos y llama
+# a la API de GitHub.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 # Sin permisos por defecto; el job declara solo los que necesita.
