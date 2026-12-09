@@ -11,8 +11,8 @@ psycopg2-binary==2.9.13
 requests==2.34.2
 cryptography==50.0.2
 mercadopago==3.6.1
-# La serie 3 quita `send_default_pii` y recoge por defecto mas datos del
-# visitante: subir exige reescribir `sentry_sdk.init` en settings.py.
+# Serie 3: `sentry_sdk.init` usa `data_collection` (ver settings.py) en lugar
+# de `send_default_pii`; revisar esa config al cambiar de version mayor.
 sentry-sdk==3.0.2
 redis==8.2.0
 
