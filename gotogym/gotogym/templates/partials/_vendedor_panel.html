@@ -173,11 +173,11 @@ con ese mismo aviso, sin llamar al servidor.
     <span class="sr-only" data-vendedor-grabando role="status"></span>
 
     {% if vendedor_imagen %}
-    <input type="file" class="sr-only" data-vendedor-camara tabindex="-1" aria-hidden="true" accept="image/*" capture="environment">
-    <input type="file" class="sr-only" data-vendedor-archivo tabindex="-1" aria-hidden="true"
+    <input type="file" class="sr-only" data-vendedor-camara tabindex="-1" aria-hidden="true" aria-label="Tomar una foto" accept="image/*" capture="environment">
+    <input type="file" class="sr-only" data-vendedor-archivo tabindex="-1" aria-hidden="true" aria-label="Adjuntar una imagen"
            accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
     {% endif %}
-    <input type="file" class="sr-only" data-vendedor-documento tabindex="-1" aria-hidden="true"
+    <input type="file" class="sr-only" data-vendedor-documento tabindex="-1" aria-hidden="true" aria-label="Adjuntar un documento"
            accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx,text/csv,.csv,text/plain,.txt{% if vendedor_imagen %},image/jpeg,image/png,image/webp,image/heic,image/heif{% endif %}">
     {% endif %}
 

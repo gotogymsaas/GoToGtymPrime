@@ -165,7 +165,7 @@
   grid-column: 2;
   grid-row: 1 / span 2;
   color: var(--color-accent);
-  font-size: 0.68rem;
+  font-size: 0.75rem; /* 12 px: mínimo legible (DEV-09) */
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
