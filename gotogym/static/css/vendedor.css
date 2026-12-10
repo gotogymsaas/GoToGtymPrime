@@ -937,7 +937,7 @@
 /* Microfono: mientras dicta muestra STOP, como en Quantum Coach. */
 .gtg-vendedor__mic-stop {
   display: none;
-  font-size: 10px;
+  font-size: 12px; /* mínimo legible (DEV-09) */
   font-weight: 800;
   letter-spacing: 0.06em;
 }
