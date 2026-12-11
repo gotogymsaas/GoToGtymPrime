@@ -21,7 +21,7 @@
   </header>
 
   <section class="editorial-section editorial-section--mist">
-    <div class="editorial-shell account-layout">
+    <div class="editorial-shell account-layout{% if not items %} account-layout--single{% endif %}">
 
       <div class="account-panel">
         {% if items %}
@@ -67,6 +67,7 @@
         <a href="{% url 'tienda:producto_list' %}" class="editorial-text-link" style="display: inline-block; margin-top: 24px;">← {% trans "Seguir comprando" %}</a>
         {% else %}
         <div class="cart-empty">
+          <span class="material-icons-outlined cart-empty__icon" aria-hidden="true">shopping_cart</span>
           <p>{% trans "Tu carrito está vacío." %}</p>
           {% url 'tienda:producto_list' as producto_list_url %}
           {% include "partials/_cta_button.html" with tag="a" href=producto_list_url variant="pill" label=_("Ir a la tienda") %}
