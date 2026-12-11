@@ -148,7 +148,7 @@ def _complete_login(request, claims, next_url):
         }
         return redirect('gotogym_oidc:link')
     if email_proof_missing:
-        return _fail(request, 'email_not_verified', 'No pudimos confirmar tu correo. Verifica el correo de tu cuenta GoToGym e intentalo de nuevo.')
+        return _fail(request, 'email_not_verified', 'Todavia no tienes una cuenta en la tienda con este correo. Crea tu cuenta de la tienda con el mismo correo y vuelve a entrar con GoToGym para vincularla.')
     if not conf.get('ALLOW_AUTO_CREATE'):
         return _fail(
             request, 'auto_create_disabled',
